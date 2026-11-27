@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2026 Porsche 911 Carrera S (992.2) Dash-Cam Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer, calm and exact
+   IDEA a factory wiring manual page that you can switch on and off
+   PICTURE the circuit itself, wires in their real harness colours, current visibly moving or stopped
+   COLOUR white paper / graphite at night, harness colours, green = driving, blue = parked
+   TYPE Barlow Semi Condensed for headings + Barlow for text
+   LAYOUT title + ignition switch + 4 readouts on top; diagram with step panel beside (stacked under 1100px, diagram goes vertical under 820px) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171b,#e7e9ec);--mute:light-dark(#59616b,#9da6b0);--line:light-dark(#d5dae0,#2f363f);--box:light-dark(#f4f6f8,#1a1e24);--alt:light-dark(#f4f6f8,#171a1f);--dead:light-dark(#c3c9d1,#3c434d);--gnd:light-dark(#1a1d21,#8d96a1);--red:light-dark(#d42a2f,#ff6166);--orange:light-dark(#d97706,#f5a524);--green:light-dark(#16a34a,#3ccf7a);--yellow:light-dark(#d8a600,#f2c94c);--blue:light-dark(#2563eb,#6ea2ff);--go:light-dark(#15803d,#3ccf7a);--park:light-dark(#2457d6,#6ea2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body.on{--acc:var(--go)}
+body.off{--acc:var(--park)}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
+h2{font-size:24px}
+h3{font-size:20px;margin-bottom:10px}
+.top{padding-bottom:18px}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.lede{margin:10px 0 0;max-width:62ch;color:var(--mute);text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--go);color:light-dark(#fff,#0b1a10);font-weight:700;text-decoration:none}
+.cta{margin:16px 0 0}
+.top .wrap{position:relative}
+.theme{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mute);display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.top .theme{position:absolute;top:0;right:0}
+.theme:hover{color:var(--ink);border-color:var(--mute)}
+.theme:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.theme svg{width:18px;height:18px}
+.theme .i-sun{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.theme .i-sun circle{fill:currentColor;stroke:none}
+.theme .i-moon{fill:currentColor}
+.theme .i-sun{display:none}
+.is-dark .theme .i-sun{display:inline}
+.is-dark .theme .i-moon{display:none}
+@media(max-width:700px){.mb-theme{order:2}.top h1{padding-right:44px}}
+
+.minibar{position:fixed;top:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-105%);transition:transform .25s ease}
+.minibar.show{transform:none}
+.mb-in{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 4px;display:flex;align-items:center;gap:2px 22px;flex-wrap:wrap}
+.mb-title{font:700 16px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mb-links{display:flex;gap:4px 16px;flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none}
+.mb-title{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mb-links{order:3;flex-basis:100%}
+@media(min-width:701px){.mb-links{flex-wrap:wrap;overflow:visible}}
+@media(max-width:700px){.mb-links{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);padding-right:24px}}
+.mb-links::-webkit-scrollbar{display:none}
+.mb-links a{flex:none;color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;padding:6px 0}
+.mb-links a:hover,.mb-links a:focus-visible{text-decoration:underline}
+.mb-btn{min-height:36px;padding:0 14px;font-size:14px;flex:none}
+@media(max-width:700px){.mb-in{gap:2px 12px;padding-block:6px}.mb-title{font-size:15px}}
+section,main{scroll-margin-top:calc(var(--hh,60px) + 6px)}
+.foot{padding:18px max(5vw,16px) 26px;font-size:13px;color:var(--mute)}
+.foot .wrap{max-width:1240px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.minibar{transition:none}}
+
+.btn:focus-visible,.lnk:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lnk{color:var(--acc);font-weight:600}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.98);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lbbar{display:flex;justify-content:flex-end;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 16px}
+.lbbar button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #4b5563;background:#1a1e24;color:#fff;cursor:pointer}
+.lbbar button:focus-visible{outline:3px solid #6ea2ff;outline-offset:2px}
+.lbbody{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 12px 12px}
+.lbbody img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.lb.zoom .lbbody{display:block}
+.lb.zoom .lbbody img{max-width:none;max-height:none;width:max(1600px,220%);cursor:zoom-out}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ign{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;row-gap:10px;padding:4px}
+.startbtn,.keysw{width:78px;height:78px;margin:8px;border-radius:50%;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.startbtn{background:radial-gradient(circle at 50% 38%,#4a4f57,#1c1f24 70%);box-shadow:0 0 0 3px #2b2f35,0 0 0 6px var(--park),0 4px 10px #0005;color:#e7e9ec;transition:box-shadow .3s,transform .12s}
+.on .startbtn{box-shadow:0 0 0 3px #2b2f35,0 0 0 6px var(--go),0 0 14px color-mix(in srgb,var(--go) 45%,transparent),0 4px 10px #0005}
+.startbtn:active,.startbtn.press{transform:scale(.94)}
+.startbtn,.keysw{position:relative}
+.startbtn.tapping::after,.keysw.tapping::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:3px solid var(--go);pointer-events:none;animation:tap .7s ease-out forwards}
+@keyframes tap{0%{transform:scale(1.6);opacity:0}45%{opacity:1}100%{transform:scale(.92);opacity:0}}
+.startbtn.crank{animation:crank .25s linear infinite}
+@keyframes crank{50%{box-shadow:0 0 0 3px #2b2f35,0 0 0 6px #f5a524,0 0 16px #f5a52488}}
+.sb-face{display:flex;flex-direction:column;align-items:center;line-height:1.05;font-family:"Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.06em}
+.sb-s{font-size:8.5px;font-weight:600;opacity:.75}
+.sb-l{font-size:15px;font-weight:700;margin:1px 0}
+.startbtn:focus-visible,.keysw:focus-visible,.snd:focus-visible{outline:3px solid var(--acc);outline-offset:9px}
+.keysw{background:none}
+.keysw svg{width:100%;height:100%;overflow:visible}
+.k-bezel{fill:#2b2f35}
+.k-face{fill:#16191d;stroke:#555c66;stroke-width:2}
+.k-mark{font:600 9px Barlow,sans-serif;fill:var(--mute)}
+.k-blade{fill:#9aa3ad}
+.k-head{fill:#22262b;stroke:#4b5563;stroke-width:2}
+.k-grip{fill:#3b4149}
+#keyg{transform-origin:60px 60px;transform:rotate(0deg);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.on #keyg{transform:rotate(45deg)}
+.keysw.crank #keyg{transform:rotate(90deg)}
+.ignlab{display:flex;flex-direction:column;gap:8px;align-items:flex-start;align-self:center}
+.ignstate{font:600 19px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;user-select:none;-webkit-user-select:none;cursor:default}
+.ignstate b{color:var(--acc)}
+.snd{font:600 12.5px Barlow,sans-serif;min-height:30px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
+.read{background:var(--bg);padding:12px 16px}
+.read span{display:block;font-size:13px;color:var(--mute)}
+.read b{display:block;font:700 clamp(18px,2vw,22px)/1.2 "Barlow Semi Condensed",sans-serif;color:var(--acc)}
+main.band{padding-top:8px}
+.stage{display:grid;gap:20px}
+.panel{order:1;background:var(--alt);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.notice{margin:0;font-size:15px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.tests{margin:6px 0 0;padding-left:22px}
+.tests li{margin-bottom:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+button.s,.nav button{font:600 15px Barlow,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.s[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button:focus-visible,button.s:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stb{margin:0}
+.mode{font-size:13px;font-weight:700;color:var(--acc)}
+.mode:empty{display:none}
+.keynote{margin:-8px 0 0}
+.part{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--mute)}
+.part b{color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.w{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.w.flow{stroke:var(--c);stroke-width:5;stroke-dasharray:12 9;animation:run .9s linear infinite}
+.w.rev{animation-direction:reverse}
+.w.live{stroke:var(--c);stroke-width:4;opacity:.5}
+.w.dead{stroke:var(--dead);stroke-width:3;stroke-dasharray:2 7}
+@keyframes run{to{stroke-dashoffset:-42}}
+.hit{fill:none;stroke:transparent;stroke-width:18}
+.sym{stroke:var(--gnd);stroke-width:2.2;fill:none;stroke-linecap:round}
+.wg,.node{transition:opacity .3s;cursor:pointer;outline:none}
+.dim{opacity:.14}
+.box{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+.node.hl .box{stroke:var(--acc);stroke-width:2.5}
+.node:hover .box,.node:focus-visible .box{stroke:var(--ink)}
+.nm{font:700 15px Barlow,sans-serif;fill:var(--ink)}
+.sb{font:13px Barlow,sans-serif;fill:var(--mute)}
+.st{font:700 13px Barlow,sans-serif;fill:var(--acc)}
+.sub{fill:var(--bg);stroke:var(--line)}
+.zone{fill:color-mix(in srgb,var(--alt) 70%,transparent);stroke:var(--line);stroke-dasharray:6 5}
+.zl{font:600 13px Barlow,sans-serif;fill:var(--mute)}
+.gl{font:600 13px Barlow,sans-serif;fill:var(--mute)}
+.pin{font:600 13px Barlow,sans-serif;fill:var(--mute)}
+.dot{fill:var(--ink)}
+.lever{stroke:var(--acc);stroke-width:4;stroke-linecap:round;transition:transform .4s cubic-bezier(.3,1.5,.5,1),stroke .3s}
+.open .lever{transform:rotate(var(--ang,-20deg));stroke:var(--mute)}
+.coilp{fill:none;stroke:var(--acc);stroke-width:2.5}
+.open .coilp{stroke:var(--dead)}
+.off .st.idle{fill:var(--mute)}
+.alt{background:var(--alt)}
+.schem{display:block;width:100%;height:auto;margin-top:14px;border-radius:12px;border:1px solid var(--line)}
+.schemband{padding-top:0}
+.photos{padding-top:0}
+.goal{font-size:clamp(18px,1.8vw,21px);line-height:1.45;max-width:62ch;margin:12px 0 0}
+.whygrid{display:grid;gap:36px 40px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));max-width:1040px}
+.whygrid p{margin:0;max-width:60ch}
+.benefit{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.pgrid{display:grid;gap:18px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:900px}
+.pgrid figure{margin:0}
+.pgrid img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pgrid figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.action{border-top:1px solid var(--line)}
+.action h2{font-size:clamp(26px,3vw,34px)}
+.stage.gap{margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sw{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:10px}
+.state{font-weight:700;white-space:nowrap}
+.state.flow{color:var(--acc)}
+.state.dead{color:var(--mute)}
+.two{display:grid;gap:28px 48px}
+@media(min-width:820px){.two:not(.one){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.two p{margin:0 0 12px;max-width:66ch}
+.checks{margin:0;padding-left:20px}
+.checks li{margin-bottom:10px;max-width:66ch}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.w.flow{animation:none}.lever,.startbtn,#keyg{transition:none}.startbtn.crank{animation:none}.startbtn.tapping::after,.keysw.tapping::after{animation:none;opacity:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{let t='dark';try{const v=localStorage.getItem('dcTheme');if(v==='light')t='light';}catch(e){}document.documentElement.style.setProperty('color-scheme',t,'important');}</script>
+</head>
+<body class="off">
+<header class="band top" id="top">
+<div class="wrap">
+  <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <h1>My 2026 Porsche 911 Carrera&nbsp;S (992.2) dash-cam setup</h1>
+  <p class="lede">How it's wired, why it's built this way, and how it behaves with the engine on and off.</p>
+  <nav class="links" aria-label="On this page"><a class="lnk" href="#goals">Design objectives</a><a class="lnk" href="#schematic">Schematic</a><a class="lnk" href="#why">Why it's built this way</a><a class="lnk" href="#action">See it in action</a><a class="lnk" href="#photos">In the car</a><a class="lnk" href="#sources">Sources</a></nav>
+  <p class="cta"><a class="btn" id="cta" data-start href="#action">Start the engine</a></p>
+</div>
+</header>
+<div class="minibar" id="minibar" inert>
+  <div class="mb-in">
+    <a class="mb-title" href="#top">My 911 Carrera&nbsp;S (992.2) dash-cam setup</a>
+    <nav class="mb-links" aria-label="Jump to section"><a href="#goals">Design objectives</a><a href="#schematic">Schematic</a><a href="#why">Why it's built this way</a><a href="#action">See it in action</a><a href="#photos">In the car</a><a href="#sources">Sources</a></nav>
+    <a class="btn mb-btn" data-start href="#action">Start the engine</a>
+    <button class="theme mb-theme" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div>
+
+<section class="band alt" id="goals">
+<div class="wrap">
+  <h2>Design objectives</h2>
+  <p class="goal">One rule drives the design: the dash-cam never draws on the Porsche's starter battery while parked. An external battery powers it, recharges on every drive, and is fully disconnected from the car's power once parked. The installation also leaves factory wiring uncut and comes out quickly, so if an electrical issue ever arises, Porsche can diagnose the car as delivered, free of aftermarket electrical modifications.</p>
+</div>
+</section>
+
+<section class="band" id="schematic">
+<div class="wrap">
+  <h2>Schematic</h2>
+  <p class="note">Tap the image to open it full size, then zoom in for detail.</p>
+  <a href="schematic.png" data-lb><img class="schem" src="schematic.png" alt="Wiring schematic: passenger-side fuse-box slots B1 and C12, automotive relay, Thinkware iVolt Mini external battery, Thinkware U3000 PRO front dash-cam and rear camera, with engine-on and engine-off states" width="5735" height="3574"></a>
+</div>
+</section>
+
+<section class="band alt" id="why">
+<div class="wrap">
+  <h2>Why it's built this way</h2>
+  <div class="whygrid">
+    <div>
+      <h3>Why an external battery</h3>
+      <p>A dash-cam in parking mode keeps working for hours with the engine off. Wired straight to the car, that power would come from the starter battery. The Thinkware iVolt Mini carries the parking load from its own 57.6Wh LiFePO4 cells instead, and refills during the drive: about 45 minutes to full on the HIGH setting. Because the iVolt manages its own discharge, battery protection is turned off in the camera's app, as Thinkware's iVolt guide advises.</p>
+      <p class="benefit"><b>Benefit:</b> no draw on the starter battery when parked, and recording carries on regardless.</p>
+    </div>
+    <div>
+      <h3>Why a relay</h3>
+      <p>The relay splits two jobs. Passenger-side fuse-box slot C12 decides <b>when</b> the iVolt charges; slot B1 supplies <b>how much</b>, so the ignition circuit only ever carries a small trigger signal. When the car is switched off, the relay springs open and leaves a physical gap between the car's power and the iVolt.</p>
+      <p class="benefit"><b>Benefit:</b> charging starts by itself on every drive, and the install is cut off from the car's power once parked.</p>
+    </div>
+    <div>
+      <h3>Why add-a-fuse taps in unused slots</h3>
+      <p>Both connections to the car are add-a-fuse taps plugged into unused slots in the passenger-side fuse box, B1 and C12. No factory wire is cut, spliced or soldered, and the ground wires bolt to the car's chassis.</p>
+      <p class="benefit"><b>Benefit:</b> easy to remove if Porsche needs to diagnose an electrical issue. Pull the two taps and unbolt the ground wires, and the fuse box is as it came.</p>
+    </div>
+    <div>
+      <h3>Why the Thinkware U3000 PRO, front and rear</h3>
+      <p>Chosen for image quality, front and rear coverage, and radar parking mode. The front camera records 4K UHD and the rear 2K QHD, both on Sony STARVIS 2 sensors with HDR, and a CPL glare filter is included. In radar parking mode the camera idles at low power and records when the radar detects motion or the sensor detects an impact.</p>
+      <p class="benefit"><b>Benefit:</b> detailed footage front and rear, and parking coverage that lasts longer on one charge.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<main class="band action" id="action">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h2>See it in action</h2>
+      <p class="lede">Press the start button to start or stop the engine, then step through each state. Box names, wire labels and step wording match the schematic.</p>
+    </div>
+    <div class="ign" id="ign">
+      <button id="sw" class="startbtn" type="button" role="switch" aria-checked="false" aria-label="Engine start stop button"><span class="sb-face"><span class="sb-s">ENGINE</span><span class="sb-l">START</span><span class="sb-s">STOP</span></span></button>
+      <button id="keysw" class="keysw" type="button" role="switch" aria-checked="false" aria-label="Ignition key: tap to turn" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" class="k-bezel"/>
+          <circle cx="60" cy="60" r="44" class="k-face"/>
+          <text x="60" y="13" class="k-mark" text-anchor="middle">OFF</text>
+          <text x="94" y="29" class="k-mark" text-anchor="middle" transform="rotate(45 94 26)">ON</text>
+          <text x="107" y="63" class="k-mark" text-anchor="middle" transform="rotate(90 107 60)">START</text>
+          <g id="keyg">
+            <rect x="52" y="22" width="16" height="76" rx="3" class="k-blade"/>
+            <rect x="40" y="30" width="40" height="60" rx="14" class="k-head"/>
+            <rect x="56" y="38" width="8" height="44" rx="4" class="k-grip"/>
+          </g>
+        </svg>
+      </button>
+      <div class="ignlab">
+        <span class="ignstate" id="egg">Engine <b id="swl">OFF</b></span>
+        <button id="snd" class="snd" type="button" aria-pressed="true">Sound on</button>
+      </div>
+    </div>
+  </div>
+  <div class="reads" id="reads"></div>
+</div>
+<div class="wrap stage gap">
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Wiring flow from the fuse box through the relay and iVolt battery to the dashcam"></svg></div>
+  <p class="note keynote">Moving dashes = current flowing. Faint solid = voltage present but carrying no real load. Grey dotted = no current. Black wires (grounds) show black on the light theme and mid grey on the dark theme. Voltages are shown only where the original schematic or Thinkware's documents state them.</p>
+  <aside class="panel" aria-live="polite">
+    <div class="steps" id="steps"></div>
+    <div class="mode" id="mode"></div>
+    <h2 id="stt"></h2>
+    <p id="stb"></p>
+    <p class="notice" id="notice"></p>
+    <div class="nav"><button id="prev">Back</button><button id="next">Next</button><button id="play">Play full tour</button></div>
+    <div class="part" id="part">Tap any box or wire in the diagram to see what it is.</div>
+  </aside>
+</div>
+</main>
+
+<section class="band alt">
+<div class="wrap">
+  <h2>Every wire, right now</h2>
+  <table class="stack">
+    <thead><tr><th>Wire (schematic label)</th><th>State</th><th>What it's doing</th></tr></thead>
+    <tbody id="legend"></tbody>
+  </table>
+</div>
+</section>
+
+<section class="band" id="photos">
+<div class="wrap">
+  <h2>In the car</h2>
+  <p class="note">The install in the passenger-side footwell. Tap a photo to open it full size.</p>
+  <div class="pgrid">
+    <figure><a href="fusebox.jpg" data-lb><img src="fusebox.jpg" alt="Passenger-side fuse box with add-a-fuse taps labelled B1 in the red row and C12 in the tan row" width="1200" height="1600" loading="lazy"></a><figcaption>Passenger-side fuse box: add-a-fuse taps in slot B1 (red row, constant) and slot C12 (tan row, ignition-switched).</figcaption></figure>
+    <figure><a href="relay.jpg" data-lb><img src="relay.jpg" alt="Automotive relay mounted above the fuse carrier, with the tap wires running to it" width="1200" height="1600" loading="lazy"></a><figcaption>The automotive relay above the fuse carrier, with the B1 and C12 tap wires running up to it.</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+  <h2>Sources</h2>
+  <p class="note">Thinkware specs on this page were checked against the <a class="lnk" href="https://download2.inavi.com/dashcam/U3000PRO/manual/u3000pro_manual_english_20250924.pdf">U3000 PRO user guide (Sept 2025)</a>, the <a class="lnk" href="https://www.carcommunications.co.uk/image/catalog/Dash-Cam/Thinkware/iVolt/BAB-50-Installation-Guide_180403.pdf">iVolt Mini (BAB-50) installation guide</a> and Thinkware's <a class="lnk" href="https://thinkwarestore.com/product/external-battery-bab-50-hardwired-us/">BAB-50 product page</a>. The fuse slot functions are installer-verified; Thinkware's documents don't cover them.</p>
+</div>
+</section>
+
+<footer class="foot"><div class="wrap">Created by Arun Raisinghani · © 2026</div></footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Wiring schematic">
+  <div class="lbbar"><button id="lbzoom" type="button">Zoom in</button><button id="lbclose" type="button">Close</button></div>
+  <div class="lbbody" id="lbbody"><img id="lbimg" src="schematic.png" alt="Wiring schematic, full view"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const N={
+  b1:{u:.08,v:.24,n:[.1,.25],name:['Passenger-side','fuse-box slot B1'],sub:'Row B \u00b7 Constant 12V',st:['Fused supply','Severed at relay']},
+  c12:{u:.08,v:.76,n:[.1,.75],name:['Passenger-side','fuse-box slot C12'],sub:'Row C \u00b7 Switched ACC',st:['12V: trigger','0.0V']},
+  relay:{u:.32,v:.5,n:[.3,.5],name:'Automotive Relay',big:1},
+  ivolt:{u:.58,v:.5,n:[.54,.5],name:['Thinkware iVolt Mini','external battery'],sub:'BAB-50 \u00b7 57.6Wh LiFePO4',st:['Charging, 12V out','On LiFePO4 cells'],big:1},
+  cam:{u:.9,v:.24,n:[.86,.25],name:['Thinkware U3000 PRO','front dash-cam'],sub:'Front glass \u00b7 4K UHD',st:['Driving Mode','Radar Parking']},
+  rear:{u:.9,v:.76,n:[.86,.75],name:['Thinkware U3000 PRO','rear camera'],sub:'Rear glass \u00b7 2K QHD',st:['Recording 2K','Radar Parking']}
+};
+const ZONES=[['Location 1 \u00b7 Passenger-side footwell',['b1','c12','relay','ivolt']],['Location 2 \u00b7 Glass',['cam','rear']]];
+const WIRES=[
+  {id:'const',c:'red',name:'Slot B1: Const 12V (Fused Supply)',a:['b1','u+'],b:['relay','p30'],on:'flow',off:'live',n:['Carries the charging current into the relay','12V waits at pin 30; the open relay blocks it, so zero current']},
+  {id:'trig',c:'orange',name:'Slot C12: ACC Trigger (Switched Signal)',a:['c12','u+'],b:['relay','p86'],on:'flow',off:'dead',n:['Small coil current holds the relay shut','No voltage, so the relay springs open']},
+  {id:'g85',c:'gnd',name:'Relay Coil GND',lab:'Relay Coil GND',g:['relay','p85'],on:'flow',off:'dead',n:['Completes the coil circuit','Idle']},
+  {id:'sw',c:'green',name:'Switched 12V (Charge Input)',a:['relay','p87'],b:['ivolt','u-'],on:'flow',off:'dead',n:['Switched 12V that charges the iVolt','Cut off at the relay']},
+  {id:'gin',c:'gnd',name:'iVolt GND (-)',lab:'iVolt GND (-)',g:['ivolt','v+',-.28],on:'flow',off:'dead',n:['Return path for charging current','Idle']},
+  {id:'yel',c:'yellow',name:'YELLOW (B+): Constant from Cells',a:['ivolt','u+',-.3],b:['cam','u-',-.3],o:-14,on:'flow',off:'flow',n:['Powers the camera','Still powers the camera, now from the iVolt cells']},
+  {id:'red',c:'red',name:'RED (ACC): 12V Driving / 0V Parked',a:['ivolt','u+',0],b:['cam','u-',0],o:0,on:'live',off:'dead',n:['12V signal that means "car is running"','0 V, which tells the camera to park']},
+  {id:'blk',c:'gnd',name:'BLACK (GND): Ground Return',a:['ivolt','u+',.3],b:['cam','u-',.3],o:14,rev:1,on:'flow',off:'flow',n:['Return path for camera current','Return path for camera current']},
+  {id:'coax',c:'blue',name:'Rear Camera Cable',a:['cam','v+'],b:['rear','v-'],on:'flow',off:'flow',n:['Power and video to the rear camera','Power and video to the rear camera']}
+];
+const STEPS={
+  on:[
+    {t:'STATE 1: ENGINE ON (DRIVING MODE)',b:'The Porsche\'s 12V bus powers the camera and refills the iVolt Mini at the same time. Step through the schematic\'s four steps.'},
+    {t:'1. Passenger-side fuse-box slot C12 (ACC) energizes to 12V and triggers Relay Pin 86.',b:'That 12V goes only to the relay coil, Pin 86 (Coil Trigger +) through to Pin 85 (Coil Ground -) and the Relay Coil GND. It is a trigger signal, not a power feed.',hl:['c12','trig','relay','g85']},
+    {t:'2. Relay closes (Pin 30 \u2192 Pin 87); alternator charges iVolt Mini via passenger-side fuse-box slot B1.',b:'The energised coil pulls the contact shut. Constant 12V from passenger-side fuse-box slot B1, already waiting at Pin 30 (Power In), flows out of Pin 87 (Switched Out) as Switched 12V to the iVolt\'s ACC Charge In. The heavy current comes from passenger-side fuse-box slot B1; passenger-side fuse-box slot C12 only flipped the switch.',hl:['b1','const','relay','sw','ivolt']},
+    {t:'3. iVolt Mini sends 12V on both Yellow (B+) and Red (ACC) wires to U3000 PRO.',b:'With 12V on its input, the iVolt charges its LiFePO4 cells and outputs 12V on YELLOW (B+) and RED (ACC) through the 3-Wire Harness (B+ / ACC / GND). Thinkware rates charging at 7A on HIGH (about 45 minutes), and the pack only charges between 32\u00b0F and 113\u00b0F (0\u201345\u00b0C).',hl:['ivolt','sw','gin','yel','red','blk']},
+    {t:'4. Result: U3000 PRO records 4K+2K Driving Mode while iVolt Mini recharges (~45 min, HIGH).',b:'With 12V on both B+ and ACC, the U3000 PRO records 4K front and 2K rear, with the Rear Camera fed through the Rear Camera Cable.',hl:['cam','rear','coax','yel','red','blk']}
+  ],
+  off:[
+    {t:'STATE 2: ENGINE OFF (RADAR PARKING MODE)',b:'The relay opens and isolates the Porsche starter battery. The iVolt Mini alone keeps the U3000 PRO in Radar Parking Mode.'},
+    {t:'1. Passenger-side fuse-box slot C12 (ACC) drops to 0.0V; relay coil de-energizes and snaps OPEN.',b:'With no current in the coil between Pin 86 and Pin 85, the relay\'s spring opens the contact between Pin 30 and Pin 87.',hl:['c12','trig','relay','g85']},
+    {t:'2. Passenger-side fuse-box slot B1 (Constant 12V) is severed at the relay \u2014 no draw on the starter battery via this circuit.',b:'Constant 12V from passenger-side fuse-box slot B1 still reaches Pin 30, but the open contact leaves no path onward, so nothing in this circuit draws from the car.',hl:['b1','const','relay','sw']},
+    {t:'3. iVolt Mini drops Red (ACC) to 0V and keeps Yellow (B+) live from its LiFePO4 cells.',b:'Its ACC Charge In has gone dead, so it switches RED (ACC) to 0V and powers YELLOW (B+) from its own cells, through the 3-Wire Harness.',hl:['ivolt','yel','red','blk']},
+    {t:'4. Result: U3000 PRO enters low-power Radar Parking Mode on external battery power.',b:'B+ with no ACC is the camera\'s cue to park, after its Parking Mode Waiting Time (30 seconds to 5 minutes). It idles at low power and records when the radar detects motion or the sensor detects an impact. Required app setting: Disable Battery Protection (Voltage Cutoff), which matches Thinkware\'s iVolt guide.',hl:['cam','rear','coax','yel','blk']}
+  ]
+};
+const PARTS={
+  b1:['PASSENGER-SIDE FUSE-BOX SLOT B1 (Row B, Red Bank, Constant 12V)','Always hot 24/7 (installer verified). Add-a-Fuse Tap, Fused Supply. Tapped with an add-a-fuse and routed to relay pin 30. It carries the iVolt\'s charging current (rated up to 10A input), so it takes on Thinkware\'s rule for the charging tap: a circuit fused at 20A or higher that doesn\'t control driving or safety electronics.'],
+  c12:['PASSENGER-SIDE FUSE-BOX SLOT C12 (Row C, Tan Bank, Switched ACC)','Ignition-switched (installer verified). Add-a-Fuse Tap, Low-Current Trigger. Used purely as the relay\'s trigger signal.'],
+  relay:['AUTOMOTIVE RELAY (mounted above fuse carrier)','Pins 86 and 85 are the coil, the control side. Pins 30 and 87 are the switch, the power side. No coil current means no connection between 30 and 87.'],
+  ivolt:['THINKWARE iVOLT MINI EXTERNAL BATTERY (BAB-50, 57.6Wh LiFePO4)','12.8V, 4,500 mAh (57.6 Wh) LiFePO4 pack under the passenger-side floor trim. Its input is an ACC-type input rated 12.0–15.5V, 10A max: it charges whenever that input is live. Charging is 7A on HIGH (about 45 min) or 5A on LOW (about 1 hr), only between 32°F and 113°F. The output is 2A max, on yellow B+, red ACC OUT and black GND, carried to the camera as one 3-Wire Harness. That is either a single spliced output cable, or the iVolt\'s unspliced output cable joined to the camera\'s own hardwiring cable: yellow to B+ (BATTERY), red to ACC, black to GND.'],
+  cam:['THINKWARE U3000 PRO FRONT DASH-CAM (Front glass right of mirror, 4K UHD)','4K front unit (8.4 MP, 1/1.8-inch STARVIS 2) on the front glass, immediately right of the mirror, rated for 12/24V input and about 5.6W average with two channels. Its hardwiring cable has BATTERY, ACC and GND leads. Both live means driving mode; BATTERY alone means parking mode.'],
+  rear:['THINKWARE U3000 PRO REAR CAMERA, BCQH-600 (Rear glass, 2K QHD)','2K QHD unit (5.14 MP, 1/2.8-inch) centered on the rear glass, clear of the defroster lines. Runs on 5V supplied from the front unit through its cable, which plugs into the front camera\'s V-IN port.'],
+  ground:['FACTORY CHASSIS GROUND','Where the Relay Coil GND and the iVolt GND (-) connect to the car\'s body, on unpainted metal in the passenger-side footwell.']
+};
+const READ=[['Porsche battery','Supplying via slot B1','No draw (relay open)'],['Relay','Closed','Open'],['iVolt Mini','Charging','Discharging'],['Dash-cam','Driving, 4K + 2K','Radar parking']];
+const NOTICE=['<b>You\'ll notice:</b> the relay clicks shut, the iVolt shows it is charging (green once full), and the camera records.','<b>You\'ll notice:</b> the relay clicks open, then after the Parking Mode Waiting Time the camera\'s voice guide announces parking mode.'];
+const STATE={flow:'Current flowing',live:'Voltage only',dead:'No current'};
+
+let on=false,step=0,narrow=false,W=0,H=0,R={},timer=null;
+const svg=$('svg'),fig=$('fig');
+
+function sz(k){
+  const n=N[k];
+  if(narrow){const w=n.big?Math.min(220,W-60):Math.min(176,(W-44)/2);return [w,k==='relay'?136:k==='ivolt'?96:Array.isArray(n.name)?104:84];}
+  const w=n.big?Math.min(200,W*.19):Array.isArray(n.name)?Math.min(180,W*.18):Math.min(170,W*.16);
+  return [w,k==='relay'?196:k==='ivolt'?110:Array.isArray(n.name)?104:84];
+}
+function layout(){
+  W=fig.clientWidth;narrow=W<900;H=narrow?940:540;
+  if(fig.style.height!==H+'px')fig.style.height=H+'px';
+  R={};
+  for(const k in N){
+    const n=N[k],[w,h]=sz(k),[U,V]=narrow?n.n:[n.u,n.v];
+    let cx=(narrow?V:U)*W,cy=(narrow?U:V)*H;
+    cx=Math.max(16+w/2,Math.min(W-16-w/2,cx));cy=Math.max(10+h/2,Math.min(H-10-h/2,cy));
+    R[k]={cx,cy,w,h,x:cx-w/2,y:cy-h/2};
+  }
+  const r=R.relay,top=r.y+30,ih=r.h-38;
+  if(narrow){const iw=(r.w-24)/2;R.con={x:r.x+8,y:top,w:iw,h:ih};R.coil={x:r.x+16+iw,y:top,w:iw,h:ih};}
+  else{const hh=(ih-8)/2;R.con={x:r.x+8,y:top,w:r.w-16,h:hh};R.coil={x:r.x+8,y:top+hh+8,w:r.w-16,h:hh};}
+  for(const k of['con','coil']){const b=R[k];b.cx=b.x+b.w/2;b.cy=b.y+b.h/2;}
+}
+function port([k,s,t=0]){
+  const r=R[k];
+  if(k==='relay'){
+    const c=R.con,o=R.coil;
+    return {p30:narrow?{x:c.cx,y:r.y,dx:0,dy:-1}:{x:r.x,y:c.cy,dx:-1,dy:0},
+      p87:narrow?{x:c.cx,y:r.y+r.h,dx:0,dy:1}:{x:r.x+r.w,y:c.cy,dx:1,dy:0},
+      p86:narrow?{x:o.cx,y:r.y,dx:0,dy:-1}:{x:r.x,y:o.cy,dx:-1,dy:0},
+      p85:narrow?{x:r.x+r.w,y:o.cy,dx:1,dy:0}:{x:o.cx,y:r.y+r.h,dx:0,dy:1}}[s];
+  }
+  const sg=s[1]==='-'?-1:1,horiz=(s[0]==='u')!==narrow;
+  return horiz?{x:r.cx+sg*r.w/2,y:r.cy+t*r.h,dx:sg,dy:0}:{x:r.cx+t*r.w,y:r.cy+sg*r.h/2,dx:0,dy:sg};
+}
+function route(a,b,o){
+  if(a.dx){const m=(a.x+b.x)/2+o;return [a,{x:m,y:a.y},{x:m,y:b.y},b];}
+  const m=(a.y+b.y)/2+o;return [a,{x:a.x,y:m},{x:b.x,y:m},b];
+}
+const D=pts=>'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
+
+function draw(){
+  layout();
+  let s='';
+  for(const [label,ks] of ZONES){
+    const bs=ks.map(k=>R[k]),x=Math.max(4,Math.min(...bs.map(b=>b.x))-10),y=Math.max(2,Math.min(...bs.map(b=>b.y))-32),x2=Math.min(W-4,Math.max(...bs.map(b=>b.x+b.w))+10),y2=Math.min(H-2,Math.max(...bs.map(b=>b.y+b.h))+(narrow?10:64));
+    s+=`<rect class="zone" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}" rx="12"/><text class="zl" x="${x+10}" y="${y+20}">${label.replace('&','&amp;')}</text>`;
+  }
+  for(const w of WIRES){
+    let pts,sym='',key='';
+    if(w.g){
+      const p=port(w.g),e={x:p.x+p.dx*20,y:p.y+p.dy*20},px=p.dy?1:0,py=p.dx?1:0;
+      pts=[p,e];key='ground';
+      sym='<path class="sym" d="'+[10,6.5,3].map((L,i)=>{const cx=e.x+p.dx*i*5,cy=e.y+p.dy*i*5;return `M${cx-px*L} ${cy-py*L} L${cx+px*L} ${cy+py*L}`}).join(' ')+'"/>';
+    }else pts=route(port(w.a),port(w.b),w.o||0);
+    const d=D(pts);
+    if(w.g&&!narrow)sym+=`<text class="gl" x="${pts[1].x}" y="${pts[1].y+34}" text-anchor="middle">${w.lab}</text>`;
+    s+=`<g id="g-${w.id}" class="wg" data-w="${w.id}" data-k="${key}"><path class="hit" d="${d}"/><path id="w-${w.id}" class="w" style="--c:var(--${w.c})" d="${d}"/>${sym}</g>`;
+  }
+  for(const k in N){
+    const n=N[k],r=R[k];
+    s+=`<g id="n-${k}" class="node" data-k="${k}" tabindex="0" role="button" aria-label="${[].concat(n.name).join(' ')}"><rect class="box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10"/>`;
+    if(k==='relay'){
+      s+=`<text class="nm" x="${r.x+12}" y="${r.y+21}">${n.name}</text>`;
+      const c=R.con,o=R.coil,r1=c.h<90?[18,42,66]:[20,46,80];
+      const lx=c.x+30,rx=c.x+c.w-30,ly=c.y+r1[1],ang=Math.min(34,Math.asin(Math.min(1,Math.max(6,ly-c.y-r1[0]-8)/(rx-lx)))*180/Math.PI).toFixed(1);
+      s+=`<rect class="sub" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="6"/><text class="pin" x="${c.x+8}" y="${c.y+r1[0]}">Switch</text>`
+        +`<text class="pin" x="${c.x+8}" y="${ly+5}">30</text><text class="pin" x="${c.x+c.w-8}" y="${ly+5}" text-anchor="end">87</text>`
+        +`<line class="lever" x1="${lx}" y1="${ly}" x2="${rx}" y2="${ly}" style="transform-origin:${lx}px ${ly}px;--ang:-${ang}deg"/><circle class="dot" cx="${lx}" cy="${ly}" r="3.5"/><circle class="dot" cx="${rx}" cy="${ly}" r="3.5"/>`
+        +`<text id="st-con" class="st" x="${c.x+8}" y="${c.y+r1[2]}"></text>`;
+      const oy=o.y+r1[1],ox1=o.x+30,ox2=o.x+o.w-30,loops=4,lw=(ox2-ox1)/loops;
+      let cp=`M${ox1} ${oy}`;for(let i=0;i<loops;i++)cp+=` a${lw/2} ${lw/2} 0 0 1 ${lw} 0`;
+      s+=`<rect class="sub" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="6"/><text class="pin" x="${o.x+8}" y="${o.y+r1[0]}">Coil</text>`
+        +`<text class="pin" x="${o.x+8}" y="${oy+5}">86</text><text class="pin" x="${o.x+o.w-8}" y="${oy+5}" text-anchor="end">85</text>`
+        +`<path class="coilp" d="${cp}"/><text id="st-coil" class="st" x="${o.x+8}" y="${o.y+r1[2]}"></text>`;
+    }else{
+      const two=Array.isArray(n.name);
+      s+=(two?`<text class="nm" x="${r.x+12}" y="${r.y+23}">${n.name[0]}</text><text class="nm" x="${r.x+12}" y="${r.y+41}">${n.name[1]}</text>`:`<text class="nm" x="${r.x+12}" y="${r.y+25}">${n.name}</text>`)+`<text class="sb" x="${r.x+12}" y="${r.y+(two?62:45)}">${n.sub}</text><text id="st-${k}" class="st" x="${r.x+12}" y="${r.y+r.h-15}"></text>`;
+    }
+    s+='</g>';
+  }
+  svg.innerHTML=s;
+  update();
+}
+
+function update(){
+  document.body.className=on?'on':'off';
+  $('sw').setAttribute('aria-checked',String(on));$('keysw').setAttribute('aria-checked',String(on));$('swl').textContent=on?'ON':'OFF';
+  const S=STEPS[on?'on':'off'],cur=S[step],hl=cur.hl?new Set(cur.hl):null;
+  for(const w of WIRES){
+    const p=$('w-'+w.id);if(!p)continue;
+    const m=w.of?WIRES.find(x=>x.id===w.of):w;
+    p.setAttribute('class','w '+(on?m.on:m.off)+(w.rev?' rev':''));
+    $('g-'+w.id).classList.toggle('dim',!!hl&&!hl.has(m.id));
+  }
+  for(const k in N){
+    const g=$('n-'+k);if(!g)continue;
+    g.classList.toggle('dim',!!hl&&!hl.has(k));g.classList.toggle('hl',!!hl&&hl.has(k));
+    if(N[k].st){const t=$('st-'+k);t.textContent=N[k].st[on?0:1];t.classList.toggle('idle',k==='b1'||k==='c12');}
+  }
+  const rg=$('n-relay');if(rg){rg.classList.toggle('open',!on);$('st-con').textContent=on?'Closed':'Open';$('st-coil').textContent=on?'Energised':'Off';}
+  $('reads').innerHTML=READ.map(r=>`<div class="read"><span>${r[0]}</span><b>${on?r[1]:r[2]}</b></div>`).join('');
+  $('steps').innerHTML=['Overview','1','2','3','4'].map((l,i)=>`<button class="s" data-i="${i}" aria-pressed="${i===step}" aria-label="${i?'Step '+i:'Overview'}">${l}</button>`).join('');
+  $('mode').textContent=step?(on?'State 1 · Engine on':'State 2 · Engine off')+' · step '+step+' of 4':'';
+  $('stt').textContent=cur.t;$('stb').textContent=cur.b;
+  $('notice').innerHTML=NOTICE[on?0:1];
+  $('legend').innerHTML=WIRES.filter(w=>!w.of).map(w=>{const st=on?w.on:w.off;return `<tr><td><span class="sw" style="background:var(--${w.c})"></span>${w.name}</td><td><span class="state ${st}">${STATE[st]}</span></td><td>${w.n[on?0:1]}</td></tr>`}).join('');
+}
+
+function stopTour(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Play full tour';}}
+function go(i){stopTour();step=Math.max(0,Math.min(4,i));update();}
+// engine sound, synthesized with Web Audio (an approximation of a flat-six cold start)
+let ac=null,busy=false,soundOn=true;
+try{soundOn=localStorage.getItem('dcSound')!=='off';}catch(e){}
+const sndBtn=$('snd');
+const showSnd=()=>{sndBtn.textContent=soundOn?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',String(soundOn));};
+showSnd();
+sndBtn.addEventListener('click',()=>{soundOn=!soundOn;showSnd();try{localStorage.setItem('dcSound',soundOn?'on':'off');}catch(e){}if(!soundOn)silenceAll(.15);else if(engineHeard)idleIfRunning();});
+const actx=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();}if(ac.state==='suspended')ac.resume();return ac;}catch(e){return null;}};
+const noiseBuf=a=>{const b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;};
+const shaper=(a,k)=>{const w=a.createWaveShaper(),n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x));}w.curve=c;return w;};
+const ramp=(p,pts,t,fn)=>pts.forEach(([dt,v],i)=>{const y=fn?fn(v):v;i?p.linearRampToValueAtTime(y,t+dt):p.setValueAtTime(y,t+dt);});
+// Physically modelled flat-six: each cylinder firing is a short pressure pulse; 3 firings per crank turn.
+const lin=(pts,t)=>{if(t<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const[a0,v0]=pts[i-1],[a1,v1]=pts[i];if(t<=a1)return v0+(v1-v0)*(t-a0)/(a1-a0);}return pts[pts.length-1][1];};
+function renderEngine(a,plan){
+  const sr=a.sampleRate,n=Math.floor(plan.dur*sr),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);
+  let phase=0,k=0,starterLp=0,peak=0;const ev=[];
+  const kN=1-Math.exp(-2*Math.PI*1600/sr);
+  for(let i=0;i<n;i++){
+    const t=i/sr,rpm=lin(plan.rpm,t),firing=t>=plan.catchAt,amp=lin(plan.amp,t);
+    phase+=rpm/60*3/sr;
+    if(phase>=1){phase-=1;k++;
+      const cyl=k%6,bank=cyl%2?1:-1;
+      let A=firing?(1+.14*Math.sin(cyl*2.1)+.06*bank+(Math.random()-.5)*.18):(.28+(Math.random()-.5)*.08);
+      if(firing&&t<plan.catchAt+.25)A*=1.35+Math.random()*.3;
+      if(firing&&Math.random()<plan.misfire)A*=.35;
+      ev.push({t0:i,A,f0:68+rpm*.012+(Math.random()-.5)*6,lp:0,firing});
+    }
+    let x=0;
+    for(let j=ev.length-1;j>=0;j--){const e=ev[j],tau=(i-e.t0)/sr;
+      if(tau>.06){ev.splice(j,1);continue;}
+      const nz=Math.random()*2-1;e.lp+=kN*(nz-e.lp);
+      const bang=e.firing?e.lp*Math.exp(-tau/.0045):e.lp*Math.exp(-tau/.009)*.6;
+      const thump=Math.sin(2*Math.PI*e.f0*tau)*Math.exp(-tau/(e.firing?.014:.02));
+      x+=e.A*(bang*.55+thump*1.1);
+    }
+    if(plan.starter&&t<plan.catchAt+.12){
+      const sEnv=Math.min(1,t/.04)*(t>plan.catchAt?Math.max(0,1-(t-plan.catchAt)/.12):1);
+      const whine=Math.sin(2*Math.PI*(380+140*t/plan.catchAt)*t)*.035+((t*95)%1-.5)*.12;
+      starterLp+=.25*(whine-starterLp);
+      x+=starterLp*sEnv*(.65+.35*Math.sin(phase*2*Math.PI));
+    }
+    x*=amp;d[i]=x;peak=Math.max(peak,Math.abs(x));
+  }
+  const g=peak>0?.6/peak:1;for(let i=0;i<n;i++)d[i]*=g;
+  return buf;
+}
+let live=[],idleBuf=null;
+function chain(a,t,rpm,level){
+  const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=28;
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=.9;
+  rpm.forEach(([dt,r],i)=>{const fc=Math.min(2600,300+r*.75);i?lp.frequency.linearRampToValueAtTime(fc,t+dt):lp.frequency.setValueAtTime(fc,t+dt);});
+  const pk1=a.createBiquadFilter();pk1.type='peaking';pk1.frequency.value=105;pk1.Q.value=1.1;pk1.gain.value=7;
+  const pk2=a.createBiquadFilter();pk2.type='peaking';pk2.frequency.value=330;pk2.Q.value=1.3;pk2.gain.value=4;
+  const g=a.createGain();g.gain.setValueAtTime(level,t);
+  const out=a.createGain();out.gain.value=.6;
+  const comp=a.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=3;
+  hp.connect(lp).connect(pk1).connect(pk2).connect(shaper(a,1.4)).connect(g).connect(out).connect(comp).connect(a.destination);
+  return {input:hp,g};
+}
+function play(a,buf,t,rpm,level,loop){
+  const src=a.createBufferSource();src.buffer=buf;src.loop=!!loop;
+  const c=chain(a,t,rpm,level);src.connect(c.input);src.start(t);
+  const v={src,g:c.g};live.push(v);src.onended=()=>{live=live.filter(x=>x!==v);};return v;
+}
+function getIdle(a){
+  if(idleBuf&&idleBuf.sampleRate===a.sampleRate)return idleBuf;
+  const raw=renderEngine(a,{dur:3.4,catchAt:0,starter:false,misfire:.03,rpm:[[0,1150],[3.4,1150]],amp:[[0,1],[3.4,1]]});
+  const sr=a.sampleRate,X=Math.floor(.3*sr),d=raw.getChannelData(0),n=d.length-X;
+  idleBuf=a.createBuffer(1,n,sr);const o=idleBuf.getChannelData(0);
+  for(let i=0;i<n;i++)o[i]=i<X?d[i]*(i/X)+d[n+i]*(1-i/X):d[i];
+  return idleBuf;
+}
+const IDLE=.6;
+function idleStart(a,t,fade){const v=play(a,getIdle(a),t,[[0,1150]],0,true);v.g.gain.setValueAtTime(0,t);v.g.gain.linearRampToValueAtTime(IDLE,t+fade);}
+function silenceAll(fade){
+  if(!ac)return;const t=ac.currentTime;
+  live.forEach(v=>{try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+fade);v.src.stop(t+fade+.02);}catch(e){}});
+  live=[];
+}
+function startSound(){
+  const a=soundOn&&actx();if(!a)return;
+  silenceAll(.05);
+  const t=a.currentTime+.03;
+  const plan={dur:3.6,catchAt:.85,starter:true,misfire:.04,
+    rpm:[[0,170],[.85,250],[.95,700],[1.3,2350],[1.55,2250],[2.3,1500],[3.0,1250],[3.6,1150]],
+    amp:[[0,.9],[.85,.9],[.9,1],[1.6,1],[2.6,.72],[3.6,.62]]};
+  const v=play(a,renderEngine(a,plan),t,plan.rpm,1,false);
+  v.g.gain.setValueAtTime(1,t+3.15);v.g.gain.linearRampToValueAtTime(0,t+3.55);
+  idleStart(a,t+3.15,.4);
+}
+function stopSound(){
+  const a=soundOn&&actx();if(!a)return;
+  silenceAll(.12);
+  const t=a.currentTime+.05;
+  const plan={dur:1.5,catchAt:0,starter:false,misfire:.12,rpm:[[0,1150],[.45,620],[.85,180],[1.5,60]],amp:[[0,.65],[.6,.55],[.95,.35],[1.2,0]]};
+  play(a,renderEngine(a,plan),t,plan.rpm,.75,false);
+}
+// keep the sound in step with the engine and the page
+function idleIfRunning(){const a=soundOn&&on&&actx();if(a&&!live.length)idleStart(a,a.currentTime+.03,.5);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceAll(.1);});
+const sw=$('sw'),keysw=$('keysw');
+function ignite(btn){
+  if(busy)return;stopTour();
+  if(on){stopSound();on=false;update();return;}
+  busy=true;btn.classList.add('crank');$('swl').textContent='CRANKING';startSound();
+  setTimeout(()=>{btn.classList.remove('crank');on=true;busy=false;update();},850);
+}
+let engineHeard=false;
+sw.addEventListener('click',()=>{engineHeard=true;ignite(sw);});
+keysw.addEventListener('click',()=>{engineHeard=true;ignite(keysw);});
+document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',e=>{
+  e.preventDefault();stopTour();actx();engineHeard=true;
+  const btn=keysw.hidden?sw:keysw,sec=$('action');
+  if(on){silenceAll(.1);on=false;update();}
+  let done=false;
+  const go=()=>{if(done)return;done=true;
+    btn.classList.add('tapping');
+    setTimeout(()=>btn.classList.add('press'),420);
+    setTimeout(()=>{btn.classList.remove('press');ignite(btn);},620);
+    setTimeout(()=>btn.classList.remove('tapping'),800);
+  };
+  const r=sec.getBoundingClientRect();
+  if(Math.abs(r.top-mb.offsetHeight)<40){go();return;}
+  if('onscrollend' in window)window.addEventListener('scrollend',go,{once:true});
+  setTimeout(go,1100);
+  sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}));
+
+// light / dark toggle: the person's choice wins over the viewer's theme and the device setting
+const root=document.documentElement,mqDark=matchMedia('(prefers-color-scheme: dark)');
+let userTheme='dark';try{const t=localStorage.getItem('dcTheme');if(t==='light'||t==='dark')userTheme=t;}catch(e){}
+const isDark=()=>userTheme?userTheme==='dark':root.dataset.theme?root.dataset.theme==='dark':mqDark.matches;
+const applyTheme=()=>{
+  if(userTheme)root.style.setProperty('color-scheme',userTheme,'important');
+  const d=isDark();root.classList.toggle('is-dark',d);
+  document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'));
+};
+applyTheme();
+document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{userTheme=isDark()?'light':'dark';try{localStorage.setItem('dcTheme',userTheme);}catch(e){}applyTheme();draw();}));
+mqDark.addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(root,{attributes:true,attributeFilter:['data-theme','style']});
+const mb=$('minibar'),hdr=$('top');
+const setHH=()=>document.documentElement.style.setProperty('--hh',mb.offsetHeight+'px');
+setHH();const mbRO=new ResizeObserver(setHH);mbRO.observe(mb);
+// show the bar as soon as the header has scrolled up behind where the bar sits
+let mbRaf=0;
+const checkBar=()=>{mbRaf=0;const show=hdr.getBoundingClientRect().bottom<mb.offsetHeight+28;if(show!==mb.classList.contains('show')){mb.classList.toggle('show',show);mb.inert=!show;}};
+addEventListener('scroll',()=>{if(!mbRaf)mbRaf=requestAnimationFrame(checkBar);},{passive:true});
+addEventListener('resize',checkBar);addEventListener('hashchange',()=>setTimeout(checkBar,50));
+checkBar();
+// easter egg: tap the caption three times for the classic 911 twist key
+let taps=0,tapT=0;
+function swapIgnition(){
+  const keyMode=keysw.hidden;keysw.hidden=!keyMode;sw.hidden=keyMode;
+  (keyMode?keysw:sw).focus({focusVisible:false});
+}
+$('egg').addEventListener('click',()=>{const n=Date.now();taps=n-tapT<600?taps+1:1;tapT=n;if(taps<3)return;taps=0;swapIgnition();});
+document.addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))swapIgnition();});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+$('prev').addEventListener('click',()=>go(step-1));
+$('next').addEventListener('click',()=>go(step+1));
+$('play').addEventListener('click',()=>{
+  if(timer){stopTour();return;}
+  if(typeof silenceAll==='function')silenceAll(.2);on=true;step=1;update();$('play').textContent='Stop tour';
+  timer=setInterval(()=>{if(step<4)step++;else if(on){on=false;step=1;}else{stopTour();return;}update();},4200);
+});
+function showPart(t){
+  const g=t.closest('[data-k]');if(!g)return;
+  const k=g.dataset.k||'',p=PARTS[k];
+  if(p){$('part').innerHTML='<b></b> ';$('part').querySelector('b').textContent=p[0];$('part').append(p[1]);return;}
+  let w=WIRES.find(x=>x.id===g.dataset.w);if(w&&w.of)w=WIRES.find(x=>x.id===w.of);
+  if(w){$('part').innerHTML='<b></b> ';$('part').querySelector('b').textContent=w.name+':';$('part').append(w.n[on?0:1]+'.');}
+}
+svg.addEventListener('click',e=>showPart(e.target));
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPart(e.target);}});
+document.addEventListener('keydown',e=>{if(e.target.closest('button,[tabindex]'))return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);});
+const ro=new ResizeObserver(()=>{if(fig.clientWidth!==W)draw();});
+ro.observe(fig);
+draw();
+const lb=$('lb'),lbz=$('lbzoom');let lbFrom=null;
+const lbZoom=z=>{lb.classList.toggle('zoom',z);lbz.textContent=z?'Fit to screen':'Zoom in';};
+const lbOpen=e=>{e.preventDefault();lbFrom=document.activeElement;const a=e.currentTarget,im=a.querySelector('img'),li=$('lbimg');li.src=a.getAttribute('href');li.alt=im?im.alt:'Wiring schematic, full view';lb.setAttribute('aria-label',li.alt);lbZoom(false);lb.hidden=false;document.body.style.overflow='hidden';$('lbclose').focus();};
+const lbClose=()=>{lb.hidden=true;document.body.style.overflow='';if(lbFrom&&lbFrom.focus)lbFrom.focus();};
+for(const a of document.querySelectorAll('a[data-lb]'))a.addEventListener('click',lbOpen);
+$('lbclose').addEventListener('click',lbClose);
+lbz.addEventListener('click',()=>lbZoom(!lb.classList.contains('zoom')));
+lb.querySelector('img').addEventListener('click',()=>lbZoom(!lb.classList.contains('zoom')));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===$('lbbody'))lbClose();});
+document.addEventListener('keydown',e=>{if(!lb.hidden&&e.key==='Escape')lbClose();});
+}
+</script>
+</body>
+</html>
