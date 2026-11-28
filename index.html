@@ -80,7 +80,79 @@ section,main{scroll-margin-top:calc(var(--hh,60px) + 6px)}
 .lb.zoom .lbbody img{max-width:none;max-height:none;width:max(1600px,220%);cursor:zoom-out}
 html{scroll-behavior:smooth;scroll-padding-top:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.ign{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;row-gap:10px;padding:4px}
+.ign{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;column-gap:16px;row-gap:10px;padding:4px;justify-content:start}
+.tach{width:108px;height:108px;flex:none}
+.tach svg{display:block;width:100%;height:100%}
+.t-face{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+.t-tk{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.t-tk.m{stroke-width:1;opacity:.55}
+.t-tk.r{stroke:var(--red)}
+.t-arc{fill:none;stroke:var(--red);stroke-width:4}
+.t-num{font:600 10.5px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}
+.t-num.r{fill:var(--red)}
+.t-cap{font:600 6.5px Barlow,sans-serif;fill:var(--mute);text-anchor:middle;letter-spacing:.06em}
+.t-dig{font:700 11.5px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--acc);text-anchor:middle}
+.t-ndl{stroke:var(--orange);stroke-width:2.6;stroke-linecap:round}
+.t-hub{fill:var(--ink)}
+.t-lc{font:700 7px Barlow,sans-serif;fill:var(--orange);text-anchor:middle;letter-spacing:.08em;opacity:0;transition:opacity .2s}
+.lc .t-lc{opacity:1}
+.off .tach{opacity:.75}
+.ctls{display:flex;flex-wrap:wrap;gap:6px}
+.ctl{font:600 13px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ctl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl:disabled{opacity:.45;cursor:default}
+.ctl.main{border-color:var(--acc);color:var(--acc);touch-action:none}
+.ctl.main.down{background:var(--acc);color:light-dark(#fff,#0b1a10)}
+#sport[aria-pressed=true]{border-color:var(--orange);color:var(--orange)}
+.sndnote{margin:8px 0 0;max-width:62ch}
+.scene{border:1px solid var(--line);border-radius:12px;background:var(--alt);padding:10px 12px}
+.scene[hidden]{display:none}
+.scene{transition:opacity .6s ease}
+.scene.out{opacity:0}
+.scene svg{display:block;width:100%;height:auto;max-height:170px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.scap{margin:6px 0 0;font-weight:600;min-height:1.5em}
+.sc-ground{stroke:var(--line);stroke-width:2}
+.sc-car{fill:var(--box);stroke:var(--mute);stroke-width:2;stroke-linejoin:round}
+.sc-glass{fill:color-mix(in srgb,var(--blue) 16%,var(--bg));stroke:var(--mute);stroke-width:1.4}
+.sc-wheel{fill:var(--dead);stroke:var(--mute);stroke-width:2}
+.sc-cam{fill:var(--ink)}
+.sc-line{fill:none;stroke:var(--mute);stroke-width:1.4;opacity:.6}
+.sc-hub{fill:none;stroke:var(--mute);stroke-width:1.5}
+.sc-tail{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.sc-rec{fill:var(--red);opacity:0}
+.sc-rlab{font:700 10px Barlow,sans-serif;fill:var(--red);opacity:0}
+.scene.rec .sc-rec,.scene.rec .sc-rlab{opacity:1;animation:blink 1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.15}}
+.fan path{fill:none;stroke:var(--park);stroke-width:1.5;stroke-linecap:round;opacity:.45;transition:stroke .3s,opacity .3s}
+.fan .fz{fill:var(--park);stroke:none;opacity:.07}
+.scene.f .fan.front path,.scene.r .fan.rear path{stroke:var(--red);opacity:.75}
+.scene.f .fan.front .fz,.scene.r .fan.rear .fz{fill:var(--red);opacity:.12}
+.sc-man{color:var(--ink)}
+.sc-man path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.sc-man .torso{fill:currentColor;stroke:none}
+.sc-man .far{color:color-mix(in srgb,var(--ink) 50%,var(--alt))}
+.sc-head{fill:currentColor}
+.th,.sh,.ua,.fa{animation:1s ease-in-out infinite}
+.th{animation-name:th}.sh{animation-name:sh}.ua{animation-name:ua}.fa{animation-name:fa}
+.th.lb,.sh.lb,.ua.lb,.fa.lb{animation-delay:-.5s}
+.bob{animation:bob .5s ease-in-out infinite}
+@keyframes th{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}70%{transform:rotate(4deg)}}
+@keyframes sh{0%,100%{transform:rotate(4deg)}35%{transform:rotate(8deg)}55%{transform:rotate(30deg)}70%{transform:rotate(48deg)}88%{transform:rotate(14deg)}}
+@keyframes ua{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}
+@keyframes fa{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-34deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.1px)}}
+#walker{animation:walk 11.4s linear forwards}
+.face{animation:face 11.4s linear forwards}
+@keyframes walk{0%{transform:translateX(-40px);opacity:0}4%{opacity:1}46.1%{transform:translateX(400px)}53.5%{transform:translateX(400px)}95.6%{opacity:1}100%{transform:translateX(-40px);opacity:0}}
+@keyframes face{0%,49%{transform:scaleX(1)}51%,100%{transform:scaleX(-1)}}
+.node.rec .box{stroke:var(--red);stroke-width:2.5}
+.node.rec .st{fill:var(--red)}
+.w.flow.fast{animation-duration:.45s}
+.read.ok b{animation:okp 1.2s ease-out 2}
+@keyframes okp{40%{opacity:.35}}
+.startbtn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.on .startbtn.hold{transition:box-shadow 1.5s .45s;box-shadow:0 0 0 3px #2b2f35,0 0 0 6px var(--orange),0 0 26px var(--orange),0 4px 10px #0005}
+@media(max-width:560px){.ign{grid-template-columns:auto auto;}.ignlab{grid-column:1/-1}.tach{width:96px;height:96px}}
 .startbtn,.keysw{width:78px;height:78px;margin:8px;border-radius:50%;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .startbtn{background:radial-gradient(circle at 50% 38%,#4a4f57,#1c1f24 70%);box-shadow:0 0 0 3px #2b2f35,0 0 0 6px var(--park),0 4px 10px #0005;color:#e7e9ec;transition:box-shadow .3s,transform .12s}
 .on .startbtn{box-shadow:0 0 0 3px #2b2f35,0 0 0 6px var(--go),0 0 14px color-mix(in srgb,var(--go) 45%,transparent),0 4px 10px #0005}
@@ -93,7 +165,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .sb-face{display:flex;flex-direction:column;align-items:center;line-height:1.05;font-family:"Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.06em}
 .sb-s{font-size:8.5px;font-weight:600;opacity:.75}
 .sb-l{font-size:15px;font-weight:700;margin:1px 0}
-.startbtn:focus-visible,.keysw:focus-visible,.snd:focus-visible{outline:3px solid var(--acc);outline-offset:9px}
+.startbtn:focus-visible,.keysw:focus-visible{outline:3px solid var(--acc);outline-offset:9px}
 .keysw{background:none}
 .keysw svg{width:100%;height:100%;overflow:visible}
 .k-bezel{fill:#2b2f35}
@@ -108,7 +180,6 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .ignlab{display:flex;flex-direction:column;gap:8px;align-items:flex-start;align-self:center}
 .ignstate{font:600 19px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;user-select:none;-webkit-user-select:none;cursor:default}
 .ignstate b{color:var(--acc)}
-.snd{font:600 12.5px Barlow,sans-serif;min-height:30px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
 .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
 .read{background:var(--bg);padding:12px 16px}
 .read span{display:block;font-size:13px;color:var(--mute)}
@@ -133,11 +204,12 @@ button.s[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .w{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.w.flow{stroke:var(--c);stroke-width:5;stroke-dasharray:12 9;animation:run .9s linear infinite}
+.w.flow{stroke:var(--c);stroke-width:5;stroke-dasharray:12px 9px;animation:run .9s linear infinite}
 .w.rev{animation-direction:reverse}
 .w.live{stroke:var(--c);stroke-width:4;opacity:.5}
-.w.dead{stroke:var(--dead);stroke-width:3;stroke-dasharray:2 7}
-@keyframes run{to{stroke-dashoffset:-42}}
+.jsflow .w.flow{animation:none}
+.w.dead{stroke:var(--dead);stroke-width:3;stroke-dasharray:2px 7px}
+@keyframes run{from{stroke-dashoffset:0px}to{stroke-dashoffset:-42px}}
 .hit{fill:none;stroke:transparent;stroke-width:18}
 .sym{stroke:var(--gnd);stroke-width:2.2;fill:none;stroke-linecap:round}
 .wg,.node{transition:opacity .3s;cursor:pointer;outline:none}
@@ -149,7 +221,7 @@ button.s[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:
 .sb{font:13px Barlow,sans-serif;fill:var(--mute)}
 .st{font:700 13px Barlow,sans-serif;fill:var(--acc)}
 .sub{fill:var(--bg);stroke:var(--line)}
-.zone{fill:color-mix(in srgb,var(--alt) 70%,transparent);stroke:var(--line);stroke-dasharray:6 5}
+.zone{fill:color-mix(in srgb,var(--alt) 70%,transparent);stroke:var(--line);stroke-dasharray:6px 5px}
 .zl{font:600 13px Barlow,sans-serif;fill:var(--mute)}
 .gl{font:600 13px Barlow,sans-serif;fill:var(--mute)}
 .pin{font:600 13px Barlow,sans-serif;fill:var(--mute)}
@@ -187,7 +259,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .checks{margin:0;padding-left:20px}
 .checks li{margin-bottom:10px;max-width:66ch}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
-@media(prefers-reduced-motion:reduce){.w.flow{animation:none}.lever,.startbtn,#keyg{transition:none}.startbtn.crank{animation:none}.startbtn.tapping::after,.keysw.tapping::after{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){#walker{animation:none;transform:translateX(100px)}.face{animation:none}.th,.sh,.ua,.fa,.bob,.scene.rec .sc-rec,.scene.rec .sc-rlab,.read.ok b{animation:none}.w.flow{animation-duration:3.2s}.w.flow.fast{animation-duration:1.6s}.lever,.startbtn,#keyg{transition:none}.startbtn.crank{animation:none}.startbtn.tapping::after,.keysw.tapping::after{animation:none;opacity:0}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;color:var(--mute)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -260,7 +332,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
   <div class="head">
     <div>
       <h2>See it in action</h2>
-      <p class="lede">Press the start button to start or stop the engine, then step through each state. Box names, wire labels and step wording match the schematic.</p>
+      <p class="lede">Press the start button to start or stop the engine, then step through each state. With the engine running, hold to rev it. With it off, send someone past the car to watch Radar Parking at work. Box names, wire labels and step wording match the schematic.</p>
     </div>
     <div class="ign" id="ign">
       <button id="sw" class="startbtn" type="button" role="switch" aria-checked="false" aria-label="Engine start stop button"><span class="sb-face"><span class="sb-s">ENGINE</span><span class="sb-l">START</span><span class="sb-s">STOP</span></span></button>
@@ -278,15 +350,48 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
           </g>
         </svg>
       </button>
+      <div class="tach" id="tach" role="img" aria-label="Tachometer, 0 to 8,000 rpm, red line from 7,500"></div>
       <div class="ignlab">
         <span class="ignstate" id="egg">Engine <b id="swl">OFF</b></span>
-        <button id="snd" class="snd" type="button" aria-pressed="true">Sound on</button>
+        <div class="ctls">
+          <button id="rev" class="ctl main" type="button" hidden>Hold to rev</button>
+          <button id="walk" class="ctl main" type="button">Someone walks past</button>
+          <button id="sport" class="ctl" type="button" aria-pressed="false" hidden>Sport exhaust</button>
+          <button id="snd" class="ctl" type="button" aria-pressed="true" hidden>Sound on</button>
+        </div>
       </div>
     </div>
   </div>
   <div class="reads" id="reads"></div>
+  <p class="note sndnote">The engine sound is synthesized in your browser to approximate the 3.0-litre twin-turbo flat-six (three firing pulses per crank turn, 7,500 rpm maximum engine speed). It is not a recording of the car.</p>
 </div>
 <div class="wrap stage gap">
+  <div class="scene" id="scene" hidden>
+    <svg viewBox="0 -6 640 138" aria-hidden="true">
+      <line class="sc-ground" x1="0" y1="118" x2="640" y2="118"/>
+      <path class="sc-car" d="M 168.0 109.4 Q 162.8 102.9 164.1 93.0 Q 165.4 87.8 171.5 84.8 C 188.7 75.7 206.0 69.7 227.6 67.1 C 238.4 66.2 244.9 65.8 252.6 64.9 C 270.8 54.1 288.0 45.5 301.8 41.2 C 310.5 38.6 318.2 36.8 326.9 36.8 C 365.7 37.7 404.6 46.8 439.1 61.0 L 452.9 65.8 Q 459.8 67.5 461.1 71.8 C 464.6 81.3 464.6 98.6 460.7 107.6 Q 459.0 109.4 455.5 109.4 L 422.8 109.4 A 27.6 27.6 0 0 0 377.7 109.4 L 252.3 109.4 A 27.6 27.6 0 0 0 207.2 109.4 Z"/>
+      <path class="sc-line" d="M 267.3 67.1 C 263.0 83.5 263.0 98.6 267.3 107.6 L 344.1 107.6 C 351.0 94.3 352.8 79.2 349.3 66.2"/>
+      <path class="sc-line" d="M 351.0 77.0 C 374.4 71.8 408.9 67.1 458.5 73.1"/>
+      <path class="sc-glass" d="M 269.0 64.5 C 279.4 55.0 292.3 46.3 303.1 43.3 C 316.1 40.7 333.3 39.9 347.6 40.3 L 347.6 64.0 Z"/>
+      <path class="sc-glass" d="M 352.8 40.7 C 370.0 41.6 387.3 46.3 396.8 52.8 C 399.4 55.0 397.7 58.9 393.3 59.7 L 352.8 62.7 Z"/>
+      <path class="sc-car" d="M 283.7 66.2 Q 281.5 58.4 288.9 57.6 L 297.5 58.0 Q 300.1 62.7 295.8 66.2 Z"/>
+      <path class="sc-glass" d="M 181.0 84.8 Q 192.2 74.8 206.0 71.4 Q 201.7 79.2 183.6 86.1 Z"/>
+      <path class="sc-tail" d="M 429.6 71.4 L 459.8 70.5"/>
+      <circle class="sc-wheel" cx="229.7" cy="93.4" r="24.6"/><circle class="sc-wheel" cx="400.3" cy="93.4" r="24.6"/>
+      <circle class="sc-hub" cx="229.7" cy="93.4" r="15.5"/><circle class="sc-hub" cx="400.3" cy="93.4" r="15.5"/>
+      <rect class="sc-cam" x="288.2" y="41.6" width="10" height="6" rx="2"/><rect class="sc-cam" x="395" y="49" width="9" height="5" rx="2"/>
+      <g class="fan front"><path class="fz" d="M293 47 L147.5 83.3 A150 150 0 0 1 147.5 10.7 Z"/><path d="M246.4 58.6 A48 48 0 0 1 246.4 35.4"/><path d="M197.9 70.7 A98 98 0 0 1 197.9 23.3"/><path d="M147.5 83.3 A150 150 0 0 1 147.5 10.7"/></g>
+      <g class="fan rear"><path class="fz" d="M400 52 L487.5 23.6 A92 92 0 0 1 487.5 80.4 Z"/><path d="M432.3 41.5 A34 34 0 0 1 432.3 62.5"/><path d="M459.0 32.8 A62 62 0 0 1 459.0 71.2"/><path d="M487.5 23.6 A92 92 0 0 1 487.5 80.4"/></g>
+      <circle class="sc-rec" cx="335" cy="16" r="4.5"/><text class="sc-rlab" x="343" y="20">REC</text>
+      <g transform="translate(0 118) scale(1.4)"><g id="walker" class="sc-man"><g class="face"><g class="bob"><g transform="rotate(2.5)">
+        <g class="far"><g transform="translate(0.6 -60.5)"><g class="ua lb"><path d="M0 0 L0 13" stroke-width="4.4"/><g transform="translate(0 13)"><g class="fa lb"><path d="M0 0 L0 11.5" stroke-width="3.8"/></g></g></g></g><g transform="translate(0 -38)"><g class="th lb"><path d="M0 0 L0 18" stroke-width="6.6"/><g transform="translate(0 18)"><g class="sh lb"><path d="M0 0 L0 17" stroke-width="5.2"/><path d="M-2 16.6 L6 17.6" stroke-width="3.6"/></g></g></g></g></g>
+        <path class="torso" d="M-4.2 -64 Q1 -66.6 5.4 -63.8 Q7.2 -56 5.7 -48 Q5 -41 3.9 -36.4 L-4.1 -36.4 Q-5.7 -42 -5.5 -50 Q-5.5 -59 -4.2 -64 Z"/>
+        <path d="M1 -67 L0.7 -62.5" stroke-width="3.8"/><circle class="sc-head" cx="1.4" cy="-70.4" r="5.6"/>
+        <g transform="translate(0 -38)"><g class="th"><path d="M0 0 L0 18" stroke-width="6.6"/><g transform="translate(0 18)"><g class="sh"><path d="M0 0 L0 17" stroke-width="5.2"/><path d="M-2 16.6 L6 17.6" stroke-width="3.6"/></g></g></g></g><g transform="translate(0.6 -60.5)"><g class="ua"><path d="M0 0 L0 13" stroke-width="4.4"/><g transform="translate(0 13)"><g class="fa"><path d="M0 0 L0 11.5" stroke-width="3.8"/></g></g></g></g>
+      </g></g></g></g></g>
+    </svg>
+    <p class="scap" id="scap" aria-live="polite"></p>
+  </div>
   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Wiring flow from the fuse box through the relay and iVolt battery to the dashcam"></svg></div>
   <p class="note keynote">Moving dashes = current flowing. Faint solid = voltage present but carrying no real load. Grey dotted = no current. Black wires (grounds) show black on the light theme and mid grey on the dark theme. Voltages are shown only where the original schematic or Thinkware's documents state them.</p>
   <aside class="panel" aria-live="polite">
@@ -325,7 +430,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 <section class="band alt" id="sources">
 <div class="wrap">
   <h2>Sources</h2>
-  <p class="note">Thinkware specs on this page were checked against the <a class="lnk" href="https://download2.inavi.com/dashcam/U3000PRO/manual/u3000pro_manual_english_20250924.pdf">U3000 PRO user guide (Sept 2025)</a>, the <a class="lnk" href="https://www.carcommunications.co.uk/image/catalog/Dash-Cam/Thinkware/iVolt/BAB-50-Installation-Guide_180403.pdf">iVolt Mini (BAB-50) installation guide</a> and Thinkware's <a class="lnk" href="https://thinkwarestore.com/product/external-battery-bab-50-hardwired-us/">BAB-50 product page</a>. The fuse slot functions are installer-verified; Thinkware's documents don't cover them.</p>
+  <p class="note">Thinkware specs on this page were checked against the <a class="lnk" href="https://download2.inavi.com/dashcam/U3000PRO/manual/u3000pro_manual_english_20250924.pdf">U3000 PRO user guide (Sept 2025)</a>, the <a class="lnk" href="https://www.carcommunications.co.uk/image/catalog/Dash-Cam/Thinkware/iVolt/BAB-50-Installation-Guide_180403.pdf">iVolt Mini (BAB-50) installation guide</a> and Thinkware's <a class="lnk" href="https://thinkwarestore.com/product/external-battery-bab-50-hardwired-us/">BAB-50 product page</a>. The fuse slot functions are installer-verified; Thinkware's documents don't cover them. Engine figures behind the synthesized sound (3.0-litre twin-turbo flat-six, 7,500 rpm maximum engine speed) are from <a class="lnk" href="https://newsroom.porsche.com/en_US/2025/products/porsche-911-carrera-s-and-cabriolet-38321.html">Porsche's Carrera S announcement</a> and <a class="lnk" href="https://www.stuttcars.com/porsche-911-carrera-s-coupe-992-2025-specifications-performance/">Stuttcars' spec sheet</a>.</p>
 </div>
 </section>
 
@@ -490,141 +595,237 @@ function draw(){
 
 function update(){
   document.body.className=on?'on':'off';
-  $('sw').setAttribute('aria-checked',String(on));$('keysw').setAttribute('aria-checked',String(on));$('swl').textContent=on?'ON':'OFF';
-  const S=STEPS[on?'on':'off'],cur=S[step],hl=cur.hl?new Set(cur.hl):null;
+  $('sw').setAttribute('aria-checked',String(on));$('keysw').setAttribute('aria-checked',String(on));$('swl').textContent=sim.launch?'LAUNCH':on?'ON':'OFF';ctlState();
+  const S=STEPS[on?'on':'off'],cur=S[step],EV=['ivolt','yel','blk','cam','rear','coax','relay','b1','const'],hl=evt?new Set(EV):cur.hl?new Set(cur.hl):null;
   for(const w of WIRES){
     const p=$('w-'+w.id);if(!p)continue;
     const m=w.of?WIRES.find(x=>x.id===w.of):w;
-    p.setAttribute('class','w '+(on?m.on:m.off)+(w.rev?' rev':''));
+    p.setAttribute('class','w '+(on?m.on:m.off)+(w.rev?' rev':'')+((evF||evR)&&/^(yel|blk|coax)$/.test(w.id)?' fast':''));
     $('g-'+w.id).classList.toggle('dim',!!hl&&!hl.has(m.id));
   }
   for(const k in N){
     const g=$('n-'+k);if(!g)continue;
     g.classList.toggle('dim',!!hl&&!hl.has(k));g.classList.toggle('hl',!!hl&&hl.has(k));
-    if(N[k].st){const t=$('st-'+k);t.textContent=N[k].st[on?0:1];t.classList.toggle('idle',k==='b1'||k==='c12');}
+    if(N[k].st){const t=$('st-'+k);t.textContent=evF&&k==='cam'?'Front radar: motion':evR&&k==='rear'?'Rear radar: motion':N[k].st[on?0:1];t.classList.toggle('idle',k==='b1'||k==='c12');}
+    g.classList.toggle('rec',(evF&&k==='cam')||(evR&&k==='rear'));
   }
   const rg=$('n-relay');if(rg){rg.classList.toggle('open',!on);$('st-con').textContent=on?'Closed':'Open';$('st-coil').textContent=on?'Energised':'Off';}
-  $('reads').innerHTML=READ.map(r=>`<div class="read"><span>${r[0]}</span><b>${on?r[1]:r[2]}</b></div>`).join('');
+  $('reads').innerHTML=READ.map((r,i)=>`<div class="read${(evF||evR)&&i===0?' ok':''}"><span>${r[0]}</span><b>${(evF||evR)&&i===3?'Recording: motion':on?r[1]:r[2]}</b></div>`).join('');
   $('steps').innerHTML=['Overview','1','2','3','4'].map((l,i)=>`<button class="s" data-i="${i}" aria-pressed="${i===step}" aria-label="${i?'Step '+i:'Overview'}">${l}</button>`).join('');
   $('mode').textContent=step?(on?'State 1 · Engine on':'State 2 · Engine off')+' · step '+step+' of 4':'';
   $('stt').textContent=cur.t;$('stb').textContent=cur.b;
-  $('notice').innerHTML=NOTICE[on?0:1];
+  $('notice').innerHTML=evt?'<b>Walk-past demo:</b> the camera records on power from the iVolt Mini. With the relay open, nothing in this circuit draws on the Porsche battery.':NOTICE[on?0:1];
   document.querySelectorAll('[data-start]').forEach(b=>{b.textContent=on?'Stop the engine':'Start the engine';b.classList.toggle('stop',on);});
   $('legend').innerHTML=WIRES.filter(w=>!w.of).map(w=>{const st=on?w.on:w.off;return `<tr><td><span class="sw" style="background:var(--${w.c})"></span>${w.name}</td><td><span class="state ${st}">${STATE[st]}</span></td><td>${w.n[on?0:1]}</td></tr>`}).join('');
 }
 
 function stopTour(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Play full tour';}}
 function go(i){stopTour();step=Math.max(0,Math.min(4,i));update();}
-// engine sound, synthesized with Web Audio (an approximation of a flat-six cold start)
-let ac=null,busy=false,soundOn=true;
-try{soundOn=localStorage.getItem('dcSound')!=='off';}catch(e){}
-const sndBtn=$('snd');
+// ---- engine: rpm simulation drives the tachometer and a real-time synthesized twin-turbo flat-six ----
+// Authentic figures: 3.0 l twin-turbo flat-six, 7,500 rpm maximum engine speed, boost builds from about 2,000 rpm.
+// Idle, flare and launch rpm are illustrative.
+const MAXRPM=7500;
+const sim={st:'off',rpm:0,thr:0,thrT:0,boost:0,cut:false,over:false,ct:0,tr:0,flareOn:false,launch:null,liftAt:-9,whoosh:0,wAmt:0};
+let ac=null,busy=false,soundOn=true,sport=false,tourMute=false,engineHeard=false,G=null;
+try{soundOn=localStorage.getItem('dcSound')!=='off';sport=localStorage.getItem('dcSport')==='on';}catch(e){}
+const sndBtn=$('snd'),sportBtn=$('sport'),revBtn=$('rev'),walkBtn=$('walk');
 const showSnd=()=>{sndBtn.textContent=soundOn?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',String(soundOn));};
-showSnd();
-sndBtn.addEventListener('click',()=>{soundOn=!soundOn;showSnd();try{localStorage.setItem('dcSound',soundOn?'on':'off');}catch(e){}if(!soundOn)silenceAll(.15);else if(engineHeard)idleIfRunning();});
+const showSport=()=>sportBtn.setAttribute('aria-pressed',String(sport));
+showSnd();showSport();
 const actx=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();}if(ac.state==='suspended')ac.resume();return ac;}catch(e){return null;}};
-const noiseBuf=a=>{const b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;};
 const shaper=(a,k)=>{const w=a.createWaveShaper(),n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x));}w.curve=c;return w;};
-const ramp=(p,pts,t,fn)=>pts.forEach(([dt,v],i)=>{const y=fn?fn(v):v;i?p.linearRampToValueAtTime(y,t+dt):p.setValueAtTime(y,t+dt);});
-// Physically modelled flat-six: each cylinder firing is a short pressure pulse; 3 firings per crank turn.
-const lin=(pts,t)=>{if(t<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const[a0,v0]=pts[i-1],[a1,v1]=pts[i];if(t<=a1)return v0+(v1-v0)*(t-a0)/(a1-a0);}return pts[pts.length-1][1];};
-function renderEngine(a,plan){
-  const sr=a.sampleRate,n=Math.floor(plan.dur*sr),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);
-  let phase=0,k=0,starterLp=0,peak=0;const ev=[];
-  const kN=1-Math.exp(-2*Math.PI*1600/sr);
-  for(let i=0;i<n;i++){
-    const t=i/sr,rpm=lin(plan.rpm,t),firing=t>=plan.catchAt,amp=lin(plan.amp,t);
-    phase+=rpm/60*3/sr;
-    if(phase>=1){phase-=1;k++;
-      const cyl=k%6,bank=cyl%2?1:-1;
-      let A=firing?(1+.14*Math.sin(cyl*2.1)+.06*bank+(Math.random()-.5)*.18):(.28+(Math.random()-.5)*.08);
-      if(firing&&t<plan.catchAt+.25)A*=1.35+Math.random()*.3;
-      if(firing&&Math.random()<plan.misfire)A*=.35;
-      ev.push({t0:i,A,f0:68+rpm*.012+(Math.random()-.5)*6,lp:0,firing});
+// One firing = a short exhaust pressure pulse; a flat-six fires 3 times per crank turn.
+function makeGen(sr){
+  let ph=0,k=0,ev=[],rpm=0,load=0,boost=0,sEnv=0,sLp=0,crT=0,wPh=0,wEnv=0,wSeen=0,b1=0,b2=0;
+  const aS=1-Math.exp(-1/(sr*.02)),kN=1-Math.exp(-2*Math.PI*1600/sr),wA=1-Math.exp(-2*Math.PI*500/sr),wB=1-Math.exp(-2*Math.PI*2600/sr),wDec=Math.exp(-1/(sr*.3));
+  return (o0,o1,S)=>{
+    if(S.whoosh!==wSeen){wSeen=S.whoosh;wEnv=Math.max(wEnv,S.wAmt);}
+    for(let i=0;i<o0.length;i++){
+      rpm+=(S.rpm-rpm)*aS;load+=(S.load-load)*aS;boost+=(S.boost-boost)*aS;
+      let x=0;
+      if(rpm>12){
+        ph+=rpm/20/sr;
+        if(ph>=1){ph-=1;k++;const cyl=k%6;let A,pop=false;
+          if(S.crank)A=.3*(1+(Math.random()-.5)*.2);
+          else if(S.fuel)A=(.5+.75*load)*(1+.12*Math.sin(cyl*2.1)+(Math.random()-.5)*.16)*(1+S.flare*.45);
+          else{A=.24*Math.min(1,rpm/500)*(1+(Math.random()-.5)*.2);if(S.pops&&Math.random()<.1){A=1.2+Math.random()*.7;pop=true;}}
+          ev.push({age:0,A,f0:62+rpm*.011+(Math.random()-.5)*6,lp:0,fuel:S.fuel,pop});
+        }
+      }
+      for(let j=ev.length-1;j>=0;j--){const e=ev[j],tau=e.age++/sr;
+        if(tau>(e.pop?.09:.06)){ev.splice(j,1);continue;}
+        e.lp+=kN*(Math.random()*2-1-e.lp);
+        if(e.pop)x+=e.A*e.lp*Math.exp(-tau/.016)*1.6;
+        else x+=e.A*(e.lp*Math.exp(-tau/(e.fuel?.0045:.009))*(e.fuel?S.bang:.5)+Math.sin(2*Math.PI*e.f0*tau)*Math.exp(-tau/(e.fuel?.014:.02))*1.1);
+      }
+      sEnv+=((S.crank?1:0)-sEnv)*(S.crank?.002:.0008);
+      if(sEnv>.001){crT+=1/sr;const wh=Math.sin(2*Math.PI*(380+120*Math.min(1,crT/.85))*crT)*.035+((crT*95)%1-.5)*.12;sLp+=.25*(wh-sLp);x+=sLp*sEnv*(.65+.35*Math.sin(ph*2*Math.PI));}else crT=0;
+      o0[i]=x*.5;
+      // turbo: faint whistle rising with boost, plus a soft diverter-valve whoosh on lift-off
+      wPh+=(1500+boost*5200)/sr;if(wPh>1)wPh-=1;
+      let y=Math.sin(2*Math.PI*wPh)*boost*boost*.04;
+      if(wEnv>.001){const nz=Math.random()*2-1;b1+=wA*(nz-b1);b2+=wB*(nz-b2);y+=(b2-b1)*wEnv*.38;wEnv*=wDec;}
+      o1[i]=y;
     }
-    let x=0;
-    for(let j=ev.length-1;j>=0;j--){const e=ev[j],tau=(i-e.t0)/sr;
-      if(tau>.06){ev.splice(j,1);continue;}
-      const nz=Math.random()*2-1;e.lp+=kN*(nz-e.lp);
-      const bang=e.firing?e.lp*Math.exp(-tau/.0045):e.lp*Math.exp(-tau/.009)*.6;
-      const thump=Math.sin(2*Math.PI*e.f0*tau)*Math.exp(-tau/(e.firing?.014:.02));
-      x+=e.A*(bang*.55+thump*1.1);
-    }
-    if(plan.starter&&t<plan.catchAt+.12){
-      const sEnv=Math.min(1,t/.04)*(t>plan.catchAt?Math.max(0,1-(t-plan.catchAt)/.12):1);
-      const whine=Math.sin(2*Math.PI*(380+140*t/plan.catchAt)*t)*.035+((t*95)%1-.5)*.12;
-      starterLp+=.25*(whine-starterLp);
-      x+=starterLp*sEnv*(.65+.35*Math.sin(phase*2*Math.PI));
-    }
-    x*=amp;d[i]=x;peak=Math.max(peak,Math.abs(x));
-  }
-  const g=peak>0?.6/peak:1;for(let i=0;i<n;i++)d[i]*=g;
-  return buf;
+  };
 }
-let live=[],idleBuf=null;
-function chain(a,t,rpm,level){
+function buildAudio(a){
+  const gen=makeGen(a.sampleRate),proc=a.createScriptProcessor(1024,0,2),split=a.createChannelSplitter(2);
+  proc.onaudioprocess=e=>{const o0=e.outputBuffer.getChannelData(0),o1=e.outputBuffer.getChannelData(1);if(G.master.gain.value<.001&&G.target===0){o0.fill(0);o1.fill(0);return;}gen(o0,o1,audioState());};
   const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=28;
-  const lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=.9;
-  rpm.forEach(([dt,r],i)=>{const fc=Math.min(2600,300+r*.75);i?lp.frequency.linearRampToValueAtTime(fc,t+dt):lp.frequency.setValueAtTime(fc,t+dt);});
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=.9;lp.frequency.value=600;
   const pk1=a.createBiquadFilter();pk1.type='peaking';pk1.frequency.value=105;pk1.Q.value=1.1;pk1.gain.value=7;
   const pk2=a.createBiquadFilter();pk2.type='peaking';pk2.frequency.value=330;pk2.Q.value=1.3;pk2.gain.value=4;
-  const g=a.createGain();g.gain.setValueAtTime(level,t);
-  const out=a.createGain();out.gain.value=.6;
+  const eg=a.createGain();eg.gain.value=sport?1:.7;
+  const thp=a.createBiquadFilter();thp.type='highpass';thp.frequency.value=900;
+  const tg=a.createGain();tg.gain.value=sport?.7:.9;
+  const master=a.createGain();master.gain.value=0;
   const comp=a.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=3;
-  hp.connect(lp).connect(pk1).connect(pk2).connect(shaper(a,1.4)).connect(g).connect(out).connect(comp).connect(a.destination);
-  return {input:hp,g};
+  proc.connect(split);
+  split.connect(hp,0);hp.connect(lp).connect(pk1).connect(pk2).connect(shaper(a,1.4)).connect(eg).connect(comp);
+  split.connect(thp,1);thp.connect(tg).connect(comp);
+  comp.connect(master).connect(a.destination);
+  return {proc,lp,eg,tg,master,target:0};
 }
-function play(a,buf,t,rpm,level,loop){
-  const src=a.createBufferSource();src.buffer=buf;src.loop=!!loop;
-  const c=chain(a,t,rpm,level);src.connect(c.input);src.start(t);
-  const v={src,g:c.g};live.push(v);src.onended=()=>{live=live.filter(x=>x!==v);};return v;
+function ensureAudio(){if(!soundOn)return null;const a=actx();if(!a)return null;if(!G)G=buildAudio(a);setMaster();return a;}
+function setMaster(){if(!G)return;const v=soundOn&&!tourMute&&!document.hidden&&sim.st!=='off'?1:0;G.target=v;G.master.gain.setTargetAtTime(v,ac.currentTime,v?.03:.06);}
+function silenceAll(){if(G){G.target=0;G.master.gain.setTargetAtTime(0,ac.currentTime,.05);}}
+// relay click: a short metallic tick; opening adds a small contact bounce
+const clickBufs={};
+function relayClick(close){
+  if(!soundOn||!engineHeard)return;const a=actx();if(!a)return;
+  const key=close?'c':'o';
+  if(!clickBufs[key]){const sr=a.sampleRate,n=Math.floor(.04*sr),b=a.createBuffer(1,n,sr),d=b.getChannelData(0);
+    const hits=close?[[0,1],[.0032,.35]]:[[0,.8],[.006,.45],[.011,.2]];
+    for(const[t0,g]of hits)for(let i=Math.floor(t0*sr);i<n;i++){const t=i/sr-t0;d[i]+=g*((Math.random()*2-1)*Math.exp(-t/.0012)*.5+Math.sin(2*Math.PI*(close?3300:2900)*t)*Math.exp(-t/.004)*.45+Math.sin(2*Math.PI*950*t)*Math.exp(-t/.007)*.3);}
+    clickBufs[key]=b;}
+  const src=a.createBufferSource(),g=a.createGain();g.gain.value=.55;src.buffer=clickBufs[key];src.connect(g).connect(a.destination);src.start(a.currentTime+.01);
 }
-function getIdle(a){
-  if(idleBuf&&idleBuf.sampleRate===a.sampleRate)return idleBuf;
-  const raw=renderEngine(a,{dur:3.4,catchAt:0,starter:false,misfire:.03,rpm:[[0,1150],[3.4,1150]],amp:[[0,1],[3.4,1]]});
-  const sr=a.sampleRate,X=Math.floor(.3*sr),d=raw.getChannelData(0),n=d.length-X;
-  idleBuf=a.createBuffer(1,n,sr);const o=idleBuf.getChannelData(0);
-  for(let i=0;i<n;i++)o[i]=i<X?d[i]*(i/X)+d[n+i]*(1-i/X):d[i];
-  return idleBuf;
+const idleBase=()=>880+220*Math.exp(-sim.tr/25);
+const flareEnv=()=>sim.tr<.25?sim.tr/.25:Math.exp(-(sim.tr-.25)/.7);
+function physics(dt,now){
+  const P=sim;
+  if(P.st==='off'){P.rpm=0;P.boost=0;P.thr=0;return;}
+  if(P.st==='crank'){P.ct+=dt;P.rpm=210+45*Math.sin(P.ct*2*Math.PI*3.4);P.thr=0;return;}
+  if(P.st==='stop'){P.thr=0;P.cut=false;P.over=true;P.boost=Math.max(0,P.boost-dt*3);P.rpm=Math.max(0,P.rpm-(350+P.rpm*1.5)*dt);if(P.rpm<25){P.st='off';P.rpm=0;setMaster();}return;}
+  P.tr+=dt;
+  if(P.launch){P.launch.t+=dt;if(P.launch.t>=2.6){P.launch=null;P.thrT=0;lift(now);update();setTimeout(()=>$('tach').classList.remove('lc'),900);}else P.thrT=1;}
+  const tgt=idleBase()+(P.flareOn?(sport?1450:1150)*flareEnv():0);
+  P.thr+=(P.thrT-P.thr)*Math.min(1,dt/(P.thrT>P.thr?.06:.04));
+  const lim=P.launch?5000:MAXRPM,low=P.launch?4820:MAXRPM-200;
+  if(P.rpm>=lim)P.cut=true;else if(P.cut&&P.rpm<low)P.cut=false;
+  const bt=P.thr*Math.max(0,Math.min(1,(P.rpm-1500)/2300));
+  P.boost+=(bt-P.boost)*Math.min(1,dt/(bt>P.boost?.4:.18));
+  const drive=P.cut?0:P.thr*(.4+.6*P.boost)*14000;
+  const drag=P.cut?2400+P.rpm*.5:(700+P.rpm*.8)*Math.max(0,Math.min(1,(P.rpm-tgt)/300));
+  const hold=P.rpm<tgt?(tgt-P.rpm)*9:0;
+  P.rpm=Math.max(0,P.rpm+(drive-drag+hold)*dt);
+  P.over=P.thr<.05&&P.rpm>tgt+350;
 }
-const IDLE=.6;
-function idleStart(a,t,fade){const v=play(a,getIdle(a),t,[[0,1150]],0,true);v.g.gain.setValueAtTime(0,t);v.g.gain.linearRampToValueAtTime(IDLE,t+fade);}
-function silenceAll(fade){
-  if(!ac)return;const t=ac.currentTime;
-  live.forEach(v=>{try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+fade);v.src.stop(t+fade+.02);}catch(e){}});
-  live=[];
+function lift(now){if(sim.boost>.35){sim.whoosh++;sim.wAmt=Math.min(1,sim.boost);}sim.liftAt=now;}
+function audioState(){
+  const P=sim,run=P.st==='run',fuel=run&&!P.cut&&!P.over,now=performance.now()/1000;
+  return {rpm:P.rpm,load:fuel?P.thr*(.45+.55*P.boost):0,fuel,crank:P.st==='crank',flare:run&&P.flareOn&&P.tr<1.5?flareEnv():0,boost:P.boost,
+    bang:sport?.55:.3,pops:sport&&run&&P.over&&P.rpm>2200&&now-P.liftAt<1.4,whoosh:P.whoosh,wAmt:P.wAmt};
 }
-function startSound(){
-  const a=soundOn&&actx();if(!a)return;
-  silenceAll(.05);
-  const t=a.currentTime+.03;
-  const plan={dur:3.6,catchAt:.85,starter:true,misfire:.04,
-    rpm:[[0,170],[.85,250],[.95,700],[1.3,2350],[1.55,2250],[2.3,1500],[3.0,1250],[3.6,1150]],
-    amp:[[0,.9],[.85,.9],[.9,1],[1.6,1],[2.6,.72],[3.6,.62]]};
-  const v=play(a,renderEngine(a,plan),t,plan.rpm,1,false);
-  v.g.gain.setValueAtTime(1,t+3.15);v.g.gain.linearRampToValueAtTime(0,t+3.55);
-  idleStart(a,t+3.15,.4);
+// tachometer: generic dial, 0 to 8 x1000 rpm, red from 7,500
+(function buildTach(){
+  const cx=60,cy=60,R=52,ang=v=>(-135+v/8000*270)*Math.PI/180,pt=(v,r)=>[(cx+r*Math.sin(ang(v))).toFixed(1),(cy-r*Math.cos(ang(v))).toFixed(1)];
+  let s=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t-face" cx="60" cy="60" r="57"/>`;
+  const [ax,ay]=pt(7500,R-2),[bx,by]=pt(8000,R-2);s+=`<path class="t-arc" d="M${ax} ${ay} A${R-2} ${R-2} 0 0 1 ${bx} ${by}"/>`;
+  for(let v=0;v<=8000;v+=500){const maj=v%1000===0,[x1,y1]=pt(v,R-(maj?10:6)),[x2,y2]=pt(v,R-1);s+=`<line class="t-tk${maj?'':' m'}${v>=7500?' r':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    if(maj){const[tx,ty]=pt(v,R-19);s+=`<text class="t-num${v>=8000?' r':''}" x="${tx}" y="${(+ty+3.6).toFixed(1)}">${v/1000}</text>`;}}
+  s+=`<text class="t-cap" x="60" y="44">×1000 r/min</text><text class="t-lc" x="60" y="80">LAUNCH CONTROL</text><text class="t-dig" id="tdig" x="60" y="95">0</text><line class="t-ndl" id="tndl" x1="60" y1="66" x2="60" y2="14" transform="rotate(-135 60 60)"/><circle class="t-hub" cx="60" cy="60" r="4.5"/></svg>`;
+  $('tach').innerHTML=s;
+})();
+let needle=0,lastDig=-1,rafId=0,lastT=0,sleepT=0;
+function frame(nowMs){
+  const now=nowMs/1000,dt=Math.min(.05,Math.max(0,now-lastT));lastT=now;
+  physics(dt,now);
+  needle+=(sim.rpm-needle)*Math.min(1,dt/.045);
+  $('tndl').setAttribute('transform',`rotate(${(-135+Math.min(8200,needle)/8000*270).toFixed(2)} 60 60)`);
+  const d=Math.round(needle/50)*50;if(d!==lastDig){lastDig=d;$('tdig').textContent=d.toLocaleString('en-US');}
+  if(G){const r=sim.rpm,l=audioState().load;G.lp.frequency.setTargetAtTime(sport?Math.min(3600,340+r*.62+l*500):Math.min(2300,240+r*.4+l*350),ac.currentTime,.03);}
+  if(sim.st==='off'&&needle<1){rafId=0;$('tndl').setAttribute('transform','rotate(-135 60 60)');$('tdig').textContent='0';lastDig=0;
+    clearTimeout(sleepT);sleepT=setTimeout(()=>{if(ac&&sim.st==='off'&&ac.state==='running')ac.suspend();},2500);return;}
+  rafId=requestAnimationFrame(frame);
 }
-function stopSound(){
-  const a=soundOn&&actx();if(!a)return;
-  silenceAll(.12);
-  const t=a.currentTime+.05;
-  const plan={dur:1.5,catchAt:0,starter:false,misfire:.12,rpm:[[0,1150],[.45,620],[.85,180],[1.5,60]],amp:[[0,.65],[.6,.55],[.95,.35],[1.2,0]]};
-  play(a,renderEngine(a,plan),t,plan.rpm,.75,false);
+function kick(){if(!rafId){lastT=performance.now()/1000;rafId=requestAnimationFrame(frame);}}
+function ctlState(){revBtn.hidden=!on;walkBtn.hidden=on;sportBtn.hidden=sndBtn.hidden=!on&&!busy;revBtn.disabled=busy||!!sim.launch;walkBtn.disabled=busy||!!evt;}
+// the engine follows `on`: the tour switches it silently, the start button with sound
+function engineTo(v,instant){
+  if(v){sim.st='run';sim.tr=instant?60:0;sim.flareOn=!instant;sim.rpm=instant?idleBase():sim.rpm;}
+  else{sim.st='stop';sim.launch=null;sim.thrT=0;$('tach').classList.remove('lc');}
+  kick();setMaster();
 }
-// keep the sound in step with the engine and the page
-function idleIfRunning(){const a=soundOn&&on&&actx();if(a&&!live.length)idleStart(a,a.currentTime+.03,.5);}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceAll(.1);});
+sndBtn.addEventListener('click',()=>{soundOn=!soundOn;showSnd();try{localStorage.setItem('dcSound',soundOn?'on':'off');}catch(e){}if(soundOn&&engineHeard&&sim.st!=='off'){tourMute=false;ensureAudio();}else setMaster();});
+sportBtn.addEventListener('click',()=>{sport=!sport;showSport();try{localStorage.setItem('dcSport',sport?'on':'off');}catch(e){}
+  if(G){G.eg.gain.setTargetAtTime(sport?1:.7,ac.currentTime,.08);G.tg.gain.setTargetAtTime(sport?.7:.9,ac.currentTime,.08);}
+  if(on&&!busy&&sim.st==='run'&&soundOn){tourMute=false;ensureAudio();sim.thrT=.35;setTimeout(()=>{if(!revDown&&!sim.launch)sim.thrT=0;},160);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){setMaster();throttle(false);}else setMaster();});
 const sw=$('sw'),keysw=$('keysw');
 function ignite(btn){
-  if(busy)return;stopTour();
-  if(on){stopSound();on=false;update();return;}
-  busy=true;btn.classList.add('crank');$('swl').textContent='CRANKING';startSound();
-  setTimeout(()=>{btn.classList.remove('crank');on=true;busy=false;update();},850);
+  if(busy)return;stopTour();endWalk();tourMute=false;ensureAudio();
+  if(on){relayClick(false);on=false;engineTo(false);update();return;}
+  busy=true;relayClick(true);btn.classList.add('crank');$('swl').textContent='CRANKING';ctlState();
+  sim.st='crank';sim.ct=0;sim.thrT=0;sim.rpm=0;kick();setMaster();
+  setTimeout(()=>{btn.classList.remove('crank');engineTo(true,false);on=true;busy=false;update();},850);
 }
-let engineHeard=false;
-sw.addEventListener('click',()=>{engineHeard=true;ignite(sw);});
-keysw.addEventListener('click',()=>{engineHeard=true;ignite(keysw);});
+// throttle: hold the Rev button (mouse, touch, or Space / Enter)
+let revDown=false,revAt=0,revUpT=0;
+function throttle(v){
+  if(v){if(!on||busy||sim.st!=='run'||sim.launch)return;clearTimeout(revUpT);revDown=true;revAt=performance.now();tourMute=false;stopTour();ensureAudio();sim.thrT=1;revBtn.classList.add('down');kick();return;}
+  if(!revDown)return;revDown=false;revBtn.classList.remove('down');
+  const rel=()=>{if(revDown||sim.launch)return;sim.thrT=0;lift(performance.now()/1000);};
+  const held=performance.now()-revAt;if(held<140)revUpT=setTimeout(rel,140-held);else rel();
+}
+revBtn.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{revBtn.setPointerCapture(e.pointerId);}catch(_){}throttle(true);});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>revBtn.addEventListener(t,()=>throttle(false)));
+revBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)throttle(true);}});
+revBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();throttle(false);}});
+revBtn.addEventListener('blur',()=>throttle(false));
+revBtn.addEventListener('contextmenu',e=>e.preventDefault());
+// easter egg 2: hold the start button for 2 seconds while running for Launch Control
+let holdT=0,suppress=false;
+function launch(){
+  if(!on||busy||sim.st!=='run'||sim.launch)return;
+  throttle(false);stopTour();tourMute=false;ensureAudio();sim.launch={t:0};sim.thrT=1;$('tach').classList.add('lc');update();kick();
+}
+for(const b of [sw,keysw]){
+  b.addEventListener('pointerdown',e=>{if(e.button||!on||busy)return;b.classList.add('hold');clearTimeout(holdT);holdT=setTimeout(()=>{b.classList.remove('hold');suppress=true;launch();},2000);});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{clearTimeout(holdT);b.classList.remove('hold');}));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',()=>{if(suppress){suppress=false;return;}engineHeard=true;ignite(b);});
+}
+document.addEventListener('keydown',e=>{if((e.key==='l'||e.key==='L')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){engineHeard=true;launch();}});
+// radar parking demo (engine off): someone walks past, the camera wakes and records on iVolt power
+let evt=0,evF=false,evR=false,evRaf=0,evTimers=[];
+const scene=$('scene'),scap=$('scap');
+function endWalk(){cancelAnimationFrame(evRaf);evTimers.forEach(clearTimeout);evTimers=[];if(!evt&&scene.hidden)return;evt=0;evF=evR=false;scene.hidden=true;scene.classList.remove('rec','f','r','out');update();}
+walkBtn.addEventListener('click',()=>{
+  if(on||busy||evt)return;stopTour();
+  const w=$('walker'),ws=[w,scene.querySelector('.face')];ws.forEach(el=>{el.style.animation='none';void el.getBoundingClientRect();el.style.animation='';});
+  evF=evR=false;scene.classList.remove('rec','f','r','out');scene.hidden=false;evt=1;
+  scap.textContent='Radar Parking: the front and rear cameras each have a built-in radar, watching at low power.';update();
+  const T=(ms,f)=>evTimers.push(setTimeout(f,ms));
+  const SAFE=' All of it runs on the iVolt; the Porsche battery stays disconnected.';
+  const set=(k,v)=>{if(k==='front')evF=v;else evR=v;scene.classList.toggle(k[0],v);scene.classList.toggle('rec',evF||evR);update();};
+  let nF=0,nR=0;
+  // radar state follows where the person actually is: front beam reaches x 147 to 293, rear beam x 400 to 492 (scene units)
+  const loop=()=>{
+    const x=new DOMMatrixReadOnly(getComputedStyle(w).transform).e*1.4;
+    const inF=x+6>=147&&x-6<=293,inR=x+6>=400&&x-6<=492;
+    if(inF&&!evF){set('front',true);nF++;scap.textContent=nF===1?'Front radar detects motion: a 20-second clip is saved, including the 10 seconds before.':'Then the front radar picks them up again.'+SAFE;}
+    else if(!inF&&evF){set('front',false);if(nF===2)scap.textContent='Back to radar standby.';}
+    if(inR&&!evR){set('rear',true);nR++;scap.textContent=nR===1?'The rear radar picks them up too.'+SAFE:'Walking back, the rear radar detects them again: another clip.';}
+    else if(!inR&&evR){set('rear',false);if(nR===1)scap.textContent='Out of range, both radars go quiet. They turn around\u2026';}
+    evRaf=requestAnimationFrame(loop);
+  };
+  cancelAnimationFrame(evRaf);evRaf=requestAnimationFrame(loop);
+  T(11600,()=>{cancelAnimationFrame(evRaf);scene.classList.add('out');});
+  T(12200,endWalk);
+  const r=scene.getBoundingClientRect();if(r.top<($('minibar').offsetHeight||0)||r.bottom>innerHeight)scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+});
 document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',e=>{
   e.preventDefault();stopTour();actx();engineHeard=true;
   const btn=keysw.hidden?sw:keysw,sec=$('action');
@@ -677,8 +878,8 @@ $('prev').addEventListener('click',()=>go(step-1));
 $('next').addEventListener('click',()=>go(step+1));
 $('play').addEventListener('click',()=>{
   if(timer){stopTour();return;}
-  if(typeof silenceAll==='function')silenceAll(.2);on=true;step=1;update();$('play').textContent='Stop tour';
-  timer=setInterval(()=>{if(step<4)step++;else if(on){on=false;step=1;}else{stopTour();return;}update();},4200);
+  endWalk();actx();tourMute=true;setMaster();if(!on){relayClick(true);on=true;engineTo(true,true);}step=1;update();$('play').textContent='Stop tour';
+  timer=setInterval(()=>{if(step<4)step++;else if(on){relayClick(false);on=false;engineTo(false);step=1;}else{stopTour();return;}update();},4200);
 });
 function showPart(t){
   const g=t.closest('[data-k]');if(!g)return;
@@ -704,6 +905,17 @@ lb.querySelector('img').addEventListener('click',()=>lbZoom(!lb.classList.contai
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===$('lbbody'))lbClose();});
 document.addEventListener('keydown',e=>{if(!lb.hidden&&e.key==='Escape')lbClose();});
 }
+
+// fallback: if a browser doesn't run the CSS dash animation, move the dashes from JS
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0;
+  const step=now=>{const per=RM.matches?3.2:.9;
+    document.querySelectorAll('#svg .w.flow').forEach(p=>{const f=p.classList.contains('fast')?2:1,o=((now-t0)/1000/per*f%1)*42;p.style.strokeDashoffset=(p.classList.contains('rev')?o:-o).toFixed(2)+'px';});
+    raf=document.hidden?0:requestAnimationFrame(step);};
+  const start=()=>{if(!raf){document.documentElement.classList.add('jsflow');t0=performance.now();raf=requestAnimationFrame(step);}};
+  setTimeout(()=>{const p=document.querySelector('#svg .w.flow');if(!p)return;const a=getComputedStyle(p).strokeDashoffset;
+    setTimeout(()=>{if(getComputedStyle(p).strokeDashoffset===a){start();document.addEventListener('visibilitychange',()=>{if(!document.hidden){raf=0;start();}});}},180);},700);
+})();
 </script>
 </body>
 </html>
