@@ -32,6 +32,7 @@ h3{font-size:20px;margin-bottom:10px}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--go);color:light-dark(#fff,#0b1a10);font-weight:700;text-decoration:none}
 .cta{margin:16px 0 0}
+.btn.stop{background:var(--park);color:light-dark(#fff,#0b1426)}
 .top .wrap{position:relative}
 .theme{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mute);display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .top .theme{position:absolute;top:0;right:0}
@@ -508,6 +509,7 @@ function update(){
   $('mode').textContent=step?(on?'State 1 · Engine on':'State 2 · Engine off')+' · step '+step+' of 4':'';
   $('stt').textContent=cur.t;$('stb').textContent=cur.b;
   $('notice').innerHTML=NOTICE[on?0:1];
+  document.querySelectorAll('[data-start]').forEach(b=>{b.textContent=on?'Stop the engine':'Start the engine';b.classList.toggle('stop',on);});
   $('legend').innerHTML=WIRES.filter(w=>!w.of).map(w=>{const st=on?w.on:w.off;return `<tr><td><span class="sw" style="background:var(--${w.c})"></span>${w.name}</td><td><span class="state ${st}">${STATE[st]}</span></td><td>${w.n[on?0:1]}</td></tr>`}).join('');
 }
 
@@ -626,7 +628,6 @@ keysw.addEventListener('click',()=>{engineHeard=true;ignite(keysw);});
 document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',e=>{
   e.preventDefault();stopTour();actx();engineHeard=true;
   const btn=keysw.hidden?sw:keysw,sec=$('action');
-  if(on){silenceAll(.1);on=false;update();}
   let done=false;
   const go=()=>{if(done)return;done=true;
     btn.classList.add('tapping');
