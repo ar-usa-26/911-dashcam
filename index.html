@@ -123,6 +123,19 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .sc-rlab{font:700 10px Barlow,sans-serif;fill:var(--red);opacity:0}
 .scene.rec .sc-rec,.scene.rec .sc-rlab{opacity:1;animation:blink 1s steps(2,end) infinite}
 @keyframes blink{50%{opacity:.15}}
+.road{display:none}.scene.drive .road{display:inline}
+.sc-posts{stroke:var(--line);stroke-width:26;stroke-dasharray:3px 157px}
+.sc-lane{stroke:var(--mute);stroke-width:2;stroke-dasharray:22px 18px;opacity:.55}
+.sc-spoke{stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.scene.drive #walker,.scene.park #walker,.scene.drive .fan{display:none}
+.scene.drive .sc-rec,.scene.drive .sc-rlab{opacity:1;animation:none}
+.sc-ev{font:700 9px Barlow,sans-serif;letter-spacing:.06em;fill:var(--orange);opacity:0;transition:opacity .2s}
+.scene.ev .sc-ev{opacity:1}
+#batt{display:none}.scene.park #batt{display:inline}
+.sc-batt{fill:none;stroke:var(--mute);stroke-width:1.5}.sc-bnub{fill:var(--mute)}
+.sc-bfill{fill:var(--acc);transition:fill .3s}.scene.low .sc-bfill{fill:var(--red)}
+.sc-btxt{font:600 9px Barlow,sans-serif;fill:var(--mute)}
+.scene.flat .fan{display:none}.scene.flat .sc-cam{opacity:.3}
 .fan path{fill:none;stroke:var(--park);stroke-width:1.5;stroke-linecap:round;opacity:.45;transition:stroke .3s,opacity .3s}
 .fan .fz{fill:var(--park);stroke:none;opacity:.07}
 .scene.f .fan.front path,.scene.r .fan.rear path{stroke:var(--red);opacity:.75}
@@ -159,6 +172,8 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .startbtn:active,.startbtn.press{transform:scale(.94)}
 .startbtn,.keysw{position:relative}
 .startbtn.tapping::after,.keysw.tapping::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:3px solid var(--go);pointer-events:none;animation:tap .7s ease-out forwards}
+@keyframes nudge{0%{transform:scale(1.5);opacity:0}40%{opacity:.9}100%{transform:scale(.95);opacity:0}}
+.startbtn.nudge::after,.keysw.nudge::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:3px solid var(--go);pointer-events:none;animation:nudge 1.4s ease-out infinite}
 @keyframes tap{0%{transform:scale(1.6);opacity:0}45%{opacity:1}100%{transform:scale(.92);opacity:0}}
 .startbtn.crank{animation:crank .25s linear infinite}
 @keyframes crank{50%{box-shadow:0 0 0 3px #2b2f35,0 0 0 6px #f5a524,0 0 16px #f5a52488}}
@@ -179,6 +194,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .keysw.crank #keyg{transform:rotate(90deg)}
 .ignlab{display:flex;flex-direction:column;gap:8px;align-items:flex-start;align-self:center}
 .ignstate{font:600 19px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;user-select:none;-webkit-user-select:none;cursor:default}
+#swl{display:inline-block;min-width:5.6em}
 .ignstate b{color:var(--acc)}
 .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
 .read{background:var(--bg);padding:12px 16px}
@@ -332,7 +348,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
   <div class="head">
     <div>
       <h2>See it in action</h2>
-      <p class="lede">Press the start button to start or stop the engine, then step through each state. With the engine running, hold to rev it. With it off, send someone past the car to watch Radar Parking at work. Box names, wire labels and step wording match the schematic.</p>
+      <p class="lede">Press the start button to start or stop the engine, then step through each state. With the engine running, hold to rev it or go for a drive. With it off, send someone past the car to watch Radar Parking, or leave it parked until the iVolt runs out, then start the engine to watch it recharge. Box names, wire labels and step wording match the schematic.</p>
     </div>
     <div class="ign" id="ign">
       <button id="sw" class="startbtn" type="button" role="switch" aria-checked="false" aria-label="Engine start stop button"><span class="sb-face"><span class="sb-s">ENGINE</span><span class="sb-l">START</span><span class="sb-s">STOP</span></span></button>
@@ -356,6 +372,8 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
         <div class="ctls">
           <button id="rev" class="ctl main" type="button" hidden>Hold to rev</button>
           <button id="walk" class="ctl main" type="button">Someone walks past</button>
+          <button id="drive" class="ctl main" type="button" hidden>Go for a drive</button>
+          <button id="park" class="ctl main" type="button">Park for a long time</button>
           <button id="sport" class="ctl" type="button" aria-pressed="false" hidden>Sport exhaust</button>
           <button id="snd" class="ctl" type="button" aria-pressed="true" hidden>Sound on</button>
         </div>
@@ -368,7 +386,10 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 <div class="wrap stage gap">
   <div class="scene" id="scene" hidden>
     <svg viewBox="0 -6 640 138" aria-hidden="true">
-      <line class="sc-ground" x1="0" y1="118" x2="640" y2="118"/>
+      <g class="road"><line id="posts" class="sc-posts" x1="-200" y1="104" x2="840" y2="104"/></g>
+      <line class="sc-ground" x1="-200" y1="118" x2="840" y2="118"/>
+      <g class="road"><line id="lane" class="sc-lane" x1="-200" y1="126" x2="840" y2="126"/></g>
+      <g id="bodyg">
       <path class="sc-car" d="M 168.0 109.4 Q 162.8 102.9 164.1 93.0 Q 165.4 87.8 171.5 84.8 C 188.7 75.7 206.0 69.7 227.6 67.1 C 238.4 66.2 244.9 65.8 252.6 64.9 C 270.8 54.1 288.0 45.5 301.8 41.2 C 310.5 38.6 318.2 36.8 326.9 36.8 C 365.7 37.7 404.6 46.8 439.1 61.0 L 452.9 65.8 Q 459.8 67.5 461.1 71.8 C 464.6 81.3 464.6 98.6 460.7 107.6 Q 459.0 109.4 455.5 109.4 L 422.8 109.4 A 27.6 27.6 0 0 0 377.7 109.4 L 252.3 109.4 A 27.6 27.6 0 0 0 207.2 109.4 Z"/>
       <path class="sc-line" d="M 267.3 67.1 C 263.0 83.5 263.0 98.6 267.3 107.6 L 344.1 107.6 C 351.0 94.3 352.8 79.2 349.3 66.2"/>
       <path class="sc-line" d="M 351.0 77.0 C 374.4 71.8 408.9 67.1 458.5 73.1"/>
@@ -377,12 +398,17 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
       <path class="sc-car" d="M 283.7 66.2 Q 281.5 58.4 288.9 57.6 L 297.5 58.0 Q 300.1 62.7 295.8 66.2 Z"/>
       <path class="sc-glass" d="M 181.0 84.8 Q 192.2 74.8 206.0 71.4 Q 201.7 79.2 183.6 86.1 Z"/>
       <path class="sc-tail" d="M 429.6 71.4 L 459.8 70.5"/>
+      </g>
       <circle class="sc-wheel" cx="229.7" cy="93.4" r="24.6"/><circle class="sc-wheel" cx="400.3" cy="93.4" r="24.6"/>
       <circle class="sc-hub" cx="229.7" cy="93.4" r="15.5"/><circle class="sc-hub" cx="400.3" cy="93.4" r="15.5"/>
+      <g id="spf"><line class="sc-spoke" x1="229.7" y1="88.9" x2="229.7" y2="79.4"/><line class="sc-spoke" x1="234.0" y1="92.0" x2="243.0" y2="89.1"/><line class="sc-spoke" x1="232.3" y1="97.0" x2="237.9" y2="104.7"/><line class="sc-spoke" x1="227.1" y1="97.0" x2="221.5" y2="104.7"/><line class="sc-spoke" x1="225.4" y1="92.0" x2="216.4" y2="89.1"/></g><g id="spr"><line class="sc-spoke" x1="400.3" y1="88.9" x2="400.3" y2="79.4"/><line class="sc-spoke" x1="404.6" y1="92.0" x2="413.6" y2="89.1"/><line class="sc-spoke" x1="402.9" y1="97.0" x2="408.5" y2="104.7"/><line class="sc-spoke" x1="397.7" y1="97.0" x2="392.1" y2="104.7"/><line class="sc-spoke" x1="396.0" y1="92.0" x2="387.0" y2="89.1"/></g>
+      <g id="bodyg2">
       <rect class="sc-cam" x="288.2" y="41.6" width="10" height="6" rx="2"/><rect class="sc-cam" x="395" y="49" width="9" height="5" rx="2"/>
       <g class="fan front"><path class="fz" d="M293 47 L147.5 83.3 A150 150 0 0 1 147.5 10.7 Z"/><path d="M246.4 58.6 A48 48 0 0 1 246.4 35.4"/><path d="M197.9 70.7 A98 98 0 0 1 197.9 23.3"/><path d="M147.5 83.3 A150 150 0 0 1 147.5 10.7"/></g>
       <g class="fan rear"><path class="fz" d="M400 52 L487.5 23.6 A92 92 0 0 1 487.5 80.4 Z"/><path d="M432.3 41.5 A34 34 0 0 1 432.3 62.5"/><path d="M459.0 32.8 A62 62 0 0 1 459.0 71.2"/><path d="M487.5 23.6 A92 92 0 0 1 487.5 80.4"/></g>
-      <circle class="sc-rec" cx="335" cy="16" r="4.5"/><text class="sc-rlab" x="343" y="20">REC</text>
+      </g>
+      <circle class="sc-rec" cx="335" cy="16" r="4.5"/><text class="sc-rlab" id="rlab" x="343" y="20">REC</text><text class="sc-ev" x="335" y="4" text-anchor="middle">INCIDENT CLIP SAVED</text>
+      <g id="batt"><text class="sc-btxt" x="560" y="11" text-anchor="end">iVolt</text><rect class="sc-batt" x="566" y="1" width="44" height="12" rx="2.5"/><rect class="sc-bnub" x="610" y="4.5" width="3" height="5" rx="1"/><rect id="bfill" class="sc-bfill" x="568" y="3" width="40" height="8" rx="1.5"/><text id="btxt" class="sc-btxt" x="588" y="25" text-anchor="middle">100%</text><text id="bclock" class="sc-btxt" x="560" y="25" text-anchor="end">Parked</text></g>
       <g transform="translate(0 118) scale(1.4)"><g id="walker" class="sc-man"><g class="face"><g class="bob"><g transform="rotate(2.5)">
         <g class="far"><g transform="translate(0.6 -60.5)"><g class="ua lb"><path d="M0 0 L0 13" stroke-width="4.4"/><g transform="translate(0 13)"><g class="fa lb"><path d="M0 0 L0 11.5" stroke-width="3.8"/></g></g></g></g><g transform="translate(0 -38)"><g class="th lb"><path d="M0 0 L0 18" stroke-width="6.6"/><g transform="translate(0 18)"><g class="sh lb"><path d="M0 0 L0 17" stroke-width="5.2"/><path d="M-2 16.6 L6 17.6" stroke-width="3.6"/></g></g></g></g></g>
         <path class="torso" d="M-4.2 -64 Q1 -66.6 5.4 -63.8 Q7.2 -56 5.7 -48 Q5 -41 3.9 -36.4 L-4.1 -36.4 Q-5.7 -42 -5.5 -50 Q-5.5 -59 -4.2 -64 Z"/>
@@ -430,7 +456,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 <section class="band alt" id="sources">
 <div class="wrap">
   <h2>Sources</h2>
-  <p class="note">Thinkware specs on this page were checked against the <a class="lnk" href="https://download2.inavi.com/dashcam/U3000PRO/manual/u3000pro_manual_english_20250924.pdf">U3000 PRO user guide (Sept 2025)</a>, the <a class="lnk" href="https://www.carcommunications.co.uk/image/catalog/Dash-Cam/Thinkware/iVolt/BAB-50-Installation-Guide_180403.pdf">iVolt Mini (BAB-50) installation guide</a> and Thinkware's <a class="lnk" href="https://thinkwarestore.com/product/external-battery-bab-50-hardwired-us/">BAB-50 product page</a>. The fuse slot functions are installer-verified; Thinkware's documents don't cover them. Engine figures behind the synthesized sound (3.0-litre twin-turbo flat-six, 7,500 rpm maximum engine speed) are from <a class="lnk" href="https://newsroom.porsche.com/en_US/2025/products/porsche-911-carrera-s-and-cabriolet-38321.html">Porsche's Carrera S announcement</a> and <a class="lnk" href="https://www.stuttcars.com/porsche-911-carrera-s-coupe-992-2025-specifications-performance/">Stuttcars' spec sheet</a>.</p>
+  <p class="note">Thinkware specs on this page were checked against the <a class="lnk" href="https://download2.inavi.com/dashcam/U3000PRO/manual/u3000pro_manual_english_20250924.pdf">U3000 PRO user guide (Sept 2025)</a>, the <a class="lnk" href="https://www.carcommunications.co.uk/image/catalog/Dash-Cam/Thinkware/iVolt/BAB-50-Installation-Guide_180403.pdf">iVolt Mini (BAB-50) installation guide</a> and Thinkware's <a class="lnk" href="https://thinkwarestore.com/product/external-battery-bab-50-hardwired-us/">BAB-50 product page</a>. The fuse slot functions are installer-verified; Thinkware's documents don't cover them. Engine figures behind the synthesized sound (3.0-litre twin-turbo flat-six, 7,500 rpm maximum engine speed) are from <a class="lnk" href="https://newsroom.porsche.com/en_US/2025/products/porsche-911-carrera-s-and-cabriolet-38321.html">Porsche's Carrera S announcement</a> and <a class="lnk" href="https://www.stuttcars.com/porsche-911-carrera-s-coupe-992-2025-specifications-performance/">Stuttcars' spec sheet</a>. The demos use Thinkware's figures for <a class="lnk" href="https://www.adorama.com/thinkware-u3000-pro-4k-dash-camera-64gb/p/thu3000r">radar clips on the U3000 PRO</a> (20 seconds, 10 before and 10 after), <a class="lnk" href="https://www.navinc.nl/pdfviewer/datasheet/index/product_id/2463/">incident clips</a> (10 seconds before and after an impact, from the U3000 datasheet) and <a class="lnk" href="https://www.newegg.com/p/9SIAJDZANN6603">the iVolt Mini's recharge time</a> (about 45 minutes of driving).</p>
 </div>
 </section>
 
@@ -596,25 +622,25 @@ function draw(){
 function update(){
   document.body.className=on?'on':'off';
   $('sw').setAttribute('aria-checked',String(on));$('keysw').setAttribute('aria-checked',String(on));$('swl').textContent=sim.launch?'LAUNCH':on?'ON':'OFF';ctlState();
-  const S=STEPS[on?'on':'off'],cur=S[step],EV=['ivolt','yel','blk','cam','rear','coax','relay','b1','const'],hl=evt?new Set(EV):cur.hl?new Set(cur.hl):null;
+  const S=STEPS[on?'on':'off'],cur=S[step],EV=['ivolt','yel','blk','cam','rear','coax','relay','b1','const'],hl=evMode==='walk'?new Set(EV):evMode==='park'?new Set(EV):evMode==='drive'?null:cur.hl?new Set(cur.hl):null;
   for(const w of WIRES){
     const p=$('w-'+w.id);if(!p)continue;
     const m=w.of?WIRES.find(x=>x.id===w.of):w;
-    p.setAttribute('class','w '+(on?m.on:m.off)+(w.rev?' rev':'')+((evF||evR)&&/^(yel|blk|coax)$/.test(w.id)?' fast':''));
+    const flatW=flat&&/^(yel|blk|coax)$/.test(w.id);p.setAttribute('class','w '+(flatW?'dead':on?m.on:m.off)+(w.rev?' rev':'')+((evF||evR||drv===2)&&/^(yel|blk|coax)$/.test(w.id)?' fast':''));
     $('g-'+w.id).classList.toggle('dim',!!hl&&!hl.has(m.id));
   }
   for(const k in N){
     const g=$('n-'+k);if(!g)continue;
     g.classList.toggle('dim',!!hl&&!hl.has(k));g.classList.toggle('hl',!!hl&&hl.has(k));
-    if(N[k].st){const t=$('st-'+k);t.textContent=evF&&k==='cam'?'Front radar: motion':evR&&k==='rear'?'Rear radar: motion':N[k].st[on?0:1];t.classList.toggle('idle',k==='b1'||k==='c12');}
-    g.classList.toggle('rec',(evF&&k==='cam')||(evR&&k==='rear'));
+    if(N[k].st){const t=$('st-'+k);t.textContent=flat&&(k==='cam'||k==='rear')?'Off (no power)':flat&&k==='ivolt'?'Empty':drv===2&&(k==='cam'||k==='rear')?'Incident clip saved':drv&&(k==='cam'||k==='rear')?'Recording: continuous':evF&&k==='cam'?'Front radar: motion':evR&&k==='rear'?'Rear radar: motion':N[k].st[on?0:1];t.classList.toggle('idle',k==='b1'||k==='c12');}
+    g.classList.toggle('rec',(evF&&k==='cam')||(evR&&k==='rear')||(drv===2&&(k==='cam'||k==='rear')));
   }
   const rg=$('n-relay');if(rg){rg.classList.toggle('open',!on);$('st-con').textContent=on?'Closed':'Open';$('st-coil').textContent=on?'Energised':'Off';}
-  $('reads').innerHTML=READ.map((r,i)=>`<div class="read${(evF||evR)&&i===0?' ok':''}"><span>${r[0]}</span><b>${(evF||evR)&&i===3?'Recording: motion':on?r[1]:r[2]}</b></div>`).join('');
+  $('reads').innerHTML=READ.map((r,i)=>`<div class="read${(evF||evR||flat)&&i===0?' ok':''}"><span>${r[0]}</span><b>${flat&&i===2?'Empty':flat&&i===3?'Off (no power)':drv===2&&i===3?'Incident clip saved':drv&&i===3?'Recording: continuous':(evF||evR)&&i===3?'Recording: motion':on?r[1]:r[2]}</b></div>`).join('');
   $('steps').innerHTML=['Overview','1','2','3','4'].map((l,i)=>`<button class="s" data-i="${i}" aria-pressed="${i===step}" aria-label="${i?'Step '+i:'Overview'}">${l}</button>`).join('');
   $('mode').textContent=step?(on?'State 1 · Engine on':'State 2 · Engine off')+' · step '+step+' of 4':'';
   $('stt').textContent=cur.t;$('stb').textContent=cur.b;
-  $('notice').innerHTML=evt?'<b>Walk-past demo:</b> the camera records on power from the iVolt Mini. With the relay open, nothing in this circuit draws on the Porsche battery.':NOTICE[on?0:1];
+  $('notice').innerHTML=evMode==='drive'?'<b>Drive demo:</b> with the relay closed, the iVolt charges from slot B1 while it powers the camera, which records continuously.':evMode==='park'?'<b>Long-park demo:</b> the camera runs only on the iVolt. When the iVolt is empty the camera switches off; the open relay keeps the Porsche battery out of the circuit throughout.':evt?'<b>Walk-past demo:</b> the camera records on power from the iVolt Mini. With the relay open, nothing in this circuit draws on the Porsche battery.':NOTICE[on?0:1];
   document.querySelectorAll('[data-start]').forEach(b=>{b.textContent=on?'Stop the engine':'Start the engine';b.classList.toggle('stop',on);});
   $('legend').innerHTML=WIRES.filter(w=>!w.of).map(w=>{const st=on?w.on:w.off;return `<tr><td><span class="sw" style="background:var(--${w.c})"></span>${w.name}</td><td><span class="state ${st}">${STATE[st]}</span></td><td>${w.n[on?0:1]}</td></tr>`}).join('');
 }
@@ -709,6 +735,7 @@ function physics(dt,now){
   if(P.st==='crank'){P.ct+=dt;P.rpm=210+45*Math.sin(P.ct*2*Math.PI*3.4);P.thr=0;return;}
   if(P.st==='stop'){P.thr=0;P.cut=false;P.over=true;P.boost=Math.max(0,P.boost-dt*3);P.rpm=Math.max(0,P.rpm-(350+P.rpm*1.5)*dt);if(P.rpm<25){P.st='off';P.rpm=0;setMaster();}return;}
   P.tr+=dt;
+  if(P.drive){driveStep(dt,now);return;}
   if(P.launch){P.launch.t+=dt;if(P.launch.t>=2.6){P.launch=null;P.thrT=0;lift(now);update();setTimeout(()=>$('tach').classList.remove('lc'),900);}else P.thrT=1;}
   const tgt=idleBase()+(P.flareOn?(sport?1450:1150)*flareEnv():0);
   P.thr+=(P.thrT-P.thr)*Math.min(1,dt/(P.thrT>P.thr?.06:.04));
@@ -751,7 +778,13 @@ function frame(nowMs){
   rafId=requestAnimationFrame(frame);
 }
 function kick(){if(!rafId){lastT=performance.now()/1000;rafId=requestAnimationFrame(frame);}}
-function ctlState(){revBtn.hidden=!on;walkBtn.hidden=on;sportBtn.hidden=sndBtn.hidden=!on&&!busy;revBtn.disabled=busy||!!sim.launch;walkBtn.disabled=busy||!!evt;}
+// while cranking, show the running set (disabled) so the row doesn't swap buttons twice
+const ctlBox=document.querySelector('.ctls');let ctlMinW=0;
+function ctlState(){const run=on||busy,dB=$('drive'),pB=$('park');dB.hidden=!run;pB.hidden=run;dB.disabled=busy||!!sim.launch||!!evt;pB.disabled=busy||!!evt;revBtn.hidden=!run;walkBtn.hidden=run;sportBtn.hidden=sndBtn.hidden=!run;revBtn.disabled=busy||!!sim.launch||evMode==='drive';walkBtn.disabled=busy||!!evt;
+  // keep the row as tall as it has needed to be, so starting or stopping never shifts the page below
+  const h=ctlBox.offsetHeight;if(h>(parseFloat(ctlBox.style.minHeight)||0))ctlBox.style.minHeight=h+'px';}
+const preSize=()=>{ctlBox.style.minHeight='';if(busy){ctlState();return;}busy=true;ctlState();busy=false;ctlState();};
+addEventListener('resize',preSize);
 // the engine follows `on`: the tour switches it silently, the start button with sound
 function engineTo(v,instant){
   if(v){sim.st='run';sim.tr=instant?60:0;sim.flareOn=!instant;sim.rpm=instant?idleBase():sim.rpm;}
@@ -765,16 +798,18 @@ sportBtn.addEventListener('click',()=>{sport=!sport;showSport();try{localStorage
 document.addEventListener('visibilitychange',()=>{if(document.hidden){setMaster();throttle(false);}else setMaster();});
 const sw=$('sw'),keysw=$('keysw');
 function ignite(btn){
-  if(busy)return;stopTour();endWalk();tourMute=false;ensureAudio();
+  if(busy)return;stopTour();const recharge=!on&&evMode==='park'&&flat;
+  if(recharge){evTimers.forEach(clearTimeout);evTimers=[];cancelAnimationFrame(evRaf);$('sw').classList.remove('nudge');$('keysw').classList.remove('nudge');}else endWalk();
+  tourMute=false;ensureAudio();
   if(on){relayClick(false);on=false;engineTo(false);update();return;}
   busy=true;relayClick(true);btn.classList.add('crank');$('swl').textContent='CRANKING';ctlState();
   sim.st='crank';sim.ct=0;sim.thrT=0;sim.rpm=0;kick();setMaster();
-  setTimeout(()=>{btn.classList.remove('crank');engineTo(true,false);on=true;busy=false;update();},850);
+  setTimeout(()=>{btn.classList.remove('crank');engineTo(true,false);on=true;busy=false;if(recharge){flat=false;scene.classList.remove('flat','low');scap.textContent='Engine on: the relay closes and power returns to the iVolt.';}update();if(recharge)setTimeout(()=>startDrive(true),700);},850);
 }
 // throttle: hold the Rev button (mouse, touch, or Space / Enter)
 let revDown=false,revAt=0,revUpT=0;
 function throttle(v){
-  if(v){if(!on||busy||sim.st!=='run'||sim.launch)return;clearTimeout(revUpT);revDown=true;revAt=performance.now();tourMute=false;stopTour();ensureAudio();sim.thrT=1;revBtn.classList.add('down');kick();return;}
+  if(v){if(!on||busy||sim.st!=='run'||sim.launch||sim.drive)return;clearTimeout(revUpT);revDown=true;revAt=performance.now();tourMute=false;stopTour();ensureAudio();sim.thrT=1;revBtn.classList.add('down');kick();return;}
   if(!revDown)return;revDown=false;revBtn.classList.remove('down');
   const rel=()=>{if(revDown||sim.launch)return;sim.thrT=0;lift(performance.now()/1000);};
   const held=performance.now()-revAt;if(held<140)revUpT=setTimeout(rel,140-held);else rel();
@@ -788,7 +823,7 @@ revBtn.addEventListener('contextmenu',e=>e.preventDefault());
 // easter egg 2: hold the start button for 2 seconds while running for Launch Control
 let holdT=0,suppress=false;
 function launch(){
-  if(!on||busy||sim.st!=='run'||sim.launch)return;
+  if(!on||busy||sim.st!=='run'||sim.launch||sim.drive)return;
   throttle(false);stopTour();tourMute=false;ensureAudio();sim.launch={t:0};sim.thrT=1;$('tach').classList.add('lc');update();kick();
 }
 for(const b of [sw,keysw]){
@@ -799,13 +834,13 @@ for(const b of [sw,keysw]){
 }
 document.addEventListener('keydown',e=>{if((e.key==='l'||e.key==='L')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){engineHeard=true;launch();}});
 // radar parking demo (engine off): someone walks past, the camera wakes and records on iVolt power
-let evt=0,evF=false,evR=false,evRaf=0,evTimers=[];
+let evt=0,evF=false,evR=false,evRaf=0,evTimers=[],evMode='',drv=0,flat=false;
 const scene=$('scene'),scap=$('scap');
-function endWalk(){cancelAnimationFrame(evRaf);evTimers.forEach(clearTimeout);evTimers=[];if(!evt&&scene.hidden)return;evt=0;evF=evR=false;scene.hidden=true;scene.classList.remove('rec','f','r','out');update();}
+function endWalk(){cancelAnimationFrame(evRaf);$('sw').classList.remove('nudge');$('keysw').classList.remove('nudge');evTimers.forEach(clearTimeout);evTimers=[];if(sim.drive){sim.drive=null;sim.thrT=0;}if(!evt&&scene.hidden)return;evt=0;evF=evR=false;evMode='';drv=0;flat=false;scene.hidden=true;scene.classList.remove('rec','f','r','out','drive','park','ev','low','flat');update();}
 walkBtn.addEventListener('click',()=>{
   if(on||busy||evt)return;stopTour();
   const w=$('walker'),ws=[w,scene.querySelector('.face')];ws.forEach(el=>{el.style.animation='none';void el.getBoundingClientRect();el.style.animation='';});
-  evF=evR=false;scene.classList.remove('rec','f','r','out');scene.hidden=false;evt=1;
+  evF=evR=false;evMode='walk';scene.classList.remove('rec','f','r','out','drive','park','ev','low','flat');$('rlab').textContent='REC';scene.hidden=false;evt=1;
   scap.textContent='Radar Parking: the front and rear cameras each have a built-in radar, watching at low power.';update();
   const T=(ms,f)=>evTimers.push(setTimeout(f,ms));
   const SAFE=' All of it runs on the iVolt; the Porsche battery stays disconnected.';
@@ -824,6 +859,69 @@ walkBtn.addEventListener('click',()=>{
   cancelAnimationFrame(evRaf);evRaf=requestAnimationFrame(loop);
   T(11600,()=>{cancelAnimationFrame(evRaf);scene.classList.add('out');});
   T(12200,endWalk);
+  const r=scene.getBoundingClientRect();if(r.top<($('minibar').offsetHeight||0)||r.bottom>innerHeight)scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+});
+// the car faces left, so driving forward means scenery moves right and the wheels turn anticlockwise
+// ---- drive demo (engine on): road scrolls, wheels turn, PDK upshifts, continuous recording, one pothole ----
+const GEARS=[{rate:3400,top:6000,drop:.6,a:260},{rate:2100,top:6000,drop:.69,a:190},{rate:1400,top:5600,drop:.75,a:130}];
+let laneOff=0,wfA=0;
+const setBounce=dy=>{const t=`translate(0 ${dy.toFixed(2)})`;$('bodyg').setAttribute('transform',t);$('bodyg2').setAttribute('transform',t);};
+function driveStep(dt,now){
+  const P=sim,d=P.drive;d.t+=dt;
+  const idle=idleBase(),boostTo=bt=>{P.boost+=(bt-P.boost)*Math.min(1,dt/(bt>P.boost?.4:.18));};
+  P.cut=false;
+  if(d.ph==='launch'){P.thr=1;P.rpm+=(2600-P.rpm)*Math.min(1,dt*8);d.v+=140*dt;if(d.t>.45)d.ph='pull';}
+  else if(d.ph==='pull'){const g=GEARS[d.g];P.thr=1;P.rpm+=g.rate*(.75+.25*P.boost)*dt;d.v+=g.a*dt;if(P.rpm>=g.top){d.ph='shift';d.st=.09;d.tgt=P.rpm*g.drop;}}
+  else if(d.ph==='shift'){P.cut=true;P.rpm+=(d.tgt-P.rpm)*Math.min(1,dt*28);d.st-=dt;d.v+=20*dt;if(d.st<=0){d.g++;d.ph=d.g<GEARS.length?'pull':'cruise';d.ct=0;}}
+  else if(d.ph==='cruise'){d.ct+=dt;P.thr=.22;const tgt=d.ct<.4?3300:d.ct<.8?2650:2150;P.rpm+=(tgt+40*Math.sin(d.t*3)-P.rpm)*Math.min(1,dt*(d.ct<1?14:3));if(d.t>=8.6){d.ph='stop';P.thr=0;lift(now);}}
+  else if(d.ph==='stop'){P.thr=0;d.v=Math.max(0,d.v-230*dt);P.rpm+=(Math.max(idle,900+d.v*2.2)-P.rpm)*Math.min(1,dt*4);
+    if(d.blips<2&&d.t>=9.15+d.blips*.5){d.blips++;P.rpm+=650;}
+    if(d.t>=10.6){P.drive=null;endDrive();return;}}
+  boostTo(P.thr*Math.max(0,Math.min(1,(P.rpm-1500)/2300)));
+  P.over=P.thr<.05&&P.rpm>idle+350;
+  // visuals
+  laneOff+=d.v*dt;$('lane').style.strokeDashoffset=(-laneOff).toFixed(1)+'px';$('posts').style.strokeDashoffset=(-laneOff*.8).toFixed(1)+'px';
+  wfA=(wfA-d.v*dt/24.6*57.2958)%360;$('spf').setAttribute('transform',`rotate(${wfA.toFixed(1)} 229.7 93.4)`);$('spr').setAttribute('transform',`rotate(${wfA.toFixed(1)} 400.3 93.4)`);
+  let dy=Math.sin(d.t*23)*.25*Math.min(1,d.v/300);
+  if(d.bump>=0){const b=d.t-d.bump;if(b<.9)dy+=-3.2*Math.exp(-b*5)*Math.cos(b*19);}
+  setBounce(dy);
+  if(d.recharge){const pc=Math.min(100,d.t/8.4*100);$('bfill').setAttribute('width',(40*pc/100).toFixed(1));$('btxt').textContent=Math.round(pc)+'%';scene.classList.toggle('low',pc<=20);$('bclock').textContent=pc>=100?'Full':'Charging';}
+  const C=d.recharge?[[0,'Engine on: the relay closes, the iVolt starts charging from slot B1, and the camera comes back on.'],
+    [3,'Both cameras record continuously while the iVolt refills.'],
+    [6,'About 45 minutes of driving takes the iVolt from empty to full.'],
+    [8.6,'Pulling over with the iVolt full, ready for the next long park.']]:[[0,'Driving: both cameras record continuously, looping over the oldest footage when the card is full.'],
+    [2.8,'With the relay closed, the iVolt charges from slot B1 while it powers the camera. About 45 minutes of driving fills it.'],
+    [6.2,'Pothole! The G-sensor registers the impact and saves a 20-second incident clip: 10 seconds before, 10 after.'],
+    [8.6,'Pulling over. The camera keeps recording until the engine is switched off.']];
+  while(d.cap<C.length&&d.t>=C[d.cap][0]){scap.textContent=C[d.cap][1];if(d.cap===2&&!d.recharge){d.bump=d.t;drv=2;scene.classList.add('ev');update();evTimers.push(setTimeout(()=>{if(evMode==='drive'){drv=1;scene.classList.remove('ev');update();}},2800));}d.cap++;}
+}
+function endDrive(){setBounce(0);scap.textContent='Drive over: parked with the engine idling.';
+  evTimers.push(setTimeout(()=>scene.classList.add('out'),1600));evTimers.push(setTimeout(endWalk,2200));}
+$('drive').addEventListener('click',()=>startDrive(false));
+function startDrive(recharge){
+  if(!on||busy||(evt&&!recharge)||sim.launch||sim.st!=='run')return;stopTour();tourMute=false;engineHeard=true;ensureAudio();throttle(false);
+  evMode='drive';drv=1;evt=1;evF=evR=false;flat=false;
+  scene.classList.remove('rec','f','r','out','park','ev','low','flat');scene.classList.add('drive','rec');if(recharge){scene.classList.add('park');$('bfill').setAttribute('width','0');$('btxt').textContent='0%';$('bclock').textContent='Charging';}$('rlab').textContent='REC · continuous';scene.hidden=false;
+  sim.drive={t:0,ph:'launch',g:0,st:0,tgt:0,v:0,cap:0,bump:-1,blips:0,ct:0,recharge};sim.thrT=0;update();kick();
+  const r=scene.getBoundingClientRect();if(r.top<($('minibar').offsetHeight||0)||r.bottom>innerHeight)scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+}
+// ---- long-park demo (engine off): the iVolt drains, the camera switches off, the Porsche battery is never touched ----
+$('park').addEventListener('click',()=>{
+  if(on||busy||evt)return;stopTour();
+  evMode='park';evt=1;evF=evR=false;flat=false;drv=0;
+  scene.classList.remove('rec','f','r','out','drive','ev','low','flat');scene.classList.add('park');$('rlab').textContent='REC';scene.hidden=false;
+  const fill=$('bfill'),txt=$('btxt'),clk=$('bclock'),T=(ms,f)=>evTimers.push(setTimeout(f,ms));
+  const setPct=v=>{fill.setAttribute('width',(40*v/100).toFixed(1));txt.textContent=Math.round(v)+'%';scene.classList.toggle('low',v<=20);};
+  setPct(100);clk.textContent='Parked';scap.textContent='Parked: the camera watches in Radar Parking, running on the iVolt alone.';update();
+  const t0=performance.now(),DR=5600,lab=['Parked','Hours later','Still parked','Much later'];
+  const tick=()=>{const k=Math.min(1,Math.max(0,(performance.now()-t0-600)/DR));setPct(100*(1-k));clk.textContent=lab[Math.min(3,Math.floor(k*4))];
+    if(k<1)evRaf=requestAnimationFrame(tick);
+    else{flat=true;scene.classList.add('flat');clk.textContent='Empty';scap.textContent='The iVolt is empty, so the camera switches off. The Porsche battery was never in the circuit, so the car starts normally.';update();}};
+  evRaf=requestAnimationFrame(tick);
+  T(2600,()=>{if(!flat)scap.textContent='Hours pass. The iVolt drains slowly as the camera watches; the open relay keeps the Porsche battery out of it.';});
+  T(9400,()=>{scap.textContent='Press the start button to see what happens next.';$('sw').classList.add('nudge');$('keysw').classList.add('nudge');});
+  T(29400,()=>scene.classList.add('out'));
+  T(30000,endWalk);
   const r=scene.getBoundingClientRect();if(r.top<($('minibar').offsetHeight||0)||r.bottom>innerHeight)scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
 });
 document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',e=>{
@@ -893,7 +991,7 @@ svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 document.addEventListener('keydown',e=>{if(e.target.closest('button,[tabindex]'))return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);});
 const ro=new ResizeObserver(()=>{if(fig.clientWidth!==W)draw();});
 ro.observe(fig);
-draw();
+draw();preSize();
 const lb=$('lb'),lbz=$('lbzoom');let lbFrom=null;
 const lbZoom=z=>{lb.classList.toggle('zoom',z);lbz.textContent=z?'Fit to screen':'Zoom in';};
 const lbOpen=e=>{e.preventDefault();lbFrom=document.activeElement;const a=e.currentTarget,im=a.querySelector('img'),li=$('lbimg');li.src=a.getAttribute('href');li.alt=im?im.alt:'Wiring schematic, full view';lb.setAttribute('aria-label',li.alt);lbZoom(false);lb.hidden=false;document.body.style.overflow='hidden';$('lbclose').focus();};
